@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Ridge Rush">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<meta name="version" content="0.4.0">
+<meta name="version" content="0.4.1">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:none}
 :root{color-scheme:dark;--acid:#d5ff39;--smoke:#b4bdc0;--black:#0a0f13;--edge:rgba(239,246,252,.28);--safe: max(14px,env(safe-area-inset-top));--foot:max(19px,env(safe-area-inset-bottom));--type:Arial,"Microsoft YaHei",sans-serif}
@@ -77,12 +77,16 @@ h2{font-size:min(7.9cqw,4.3cqh);line-height:1.14;font-style:italic;font-weight:1
 #count{font:900 italic min(23cqw,11cqh) Arial;top:30%;text-shadow:0 4px 18px #0007;color:var(--acid)}
 #advice{top:calc(var(--safe) + 18cqh);background:#111b22af;border-radius:3px;font:bold min(3.2cqw,1.68cqh) var(--type);padding:.38em .82em;color:white;white-space:nowrap}
 #advice:empty,#pace:empty{display:none}
-#instruments{position:absolute;top:28.3%;right:2%;transform:translateY(-50%) skewX(-9deg);filter:drop-shadow(0 2px 3px #000b)}
-#instruments>div:first-child{display:flex;align-items:center;text-shadow:0 1px 3px #10151955}
-#speed{font:1000 min(10cqw,5.8cqh)/.97 Arial;letter-spacing:-.055em;min-width:1.5em;text-align:right}
-#instruments span{margin-left:1.6cqw;font:bold min(2.4cqw,1.25cqh) Arial}
-#gear{display:block;font:900 2.35em/.94 Arial;color:var(--acid)}
-#rpm{margin-top:.5cqh;height:.5cqh;min-width:26cqw;mask:repeating-linear-gradient(90deg,#000 0 6%,transparent 6% 7%)}
+#instruments{right:2.5cqw;pointer-events:none;justify-content:space-between;align-items:center;text-shadow:0 1px 3px #000b}
+#gMeter{width:76%;height:auto;flex:1;min-height:0;color:#e1e9efcf;filter:drop-shadow(0 1px 2px #02070ab3)}
+#gDot{fill:var(--acid)}
+#speedometer{width:88%;margin-top:.55cqh;transform:skewX(-8deg)}
+#speedometer>div:first-child{display:flex;align-items:center;justify-content:center;gap:1cqw}
+#speed{font:1000 min(7.8cqw,4.4cqh)/1 Arial;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+#speedometer span{font:bold min(2.05cqw,1.16cqh)/1 Arial}
+#speedometer small{font-size:1em}
+#gear{display:block;font:900 2em/.94 Arial;color:var(--acid)}
+#rpm{margin-top:.4cqh;height:min(1cqw,.56cqh);mask:repeating-linear-gradient(90deg,#000 0 6%,transparent 6% 7%)}
 #sheet,#loading{z-index:6;display:flex;justify-content:center;align-items:center;background:#0309108c}
 .panel{width:89%;padding:7cqw;background:#0a1015f5;border-top:3px solid var(--acid);box-shadow:0 12px 45px #0005}
 h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
@@ -143,9 +147,11 @@ aside div{border-top:1px solid #ffffff22;padding-top:.75em;margin-top:.75em}
 #ratings i{display:block;height:3px;background:linear-gradient(90deg,var(--acid) var(--value),#5360649c var(--value));margin-top:.22cqh}
 #garage .choice{margin: .64cqh 0}
 #garage .preferences{margin:1.45cqh 0 1.26cqh}
-#roadbook{position:absolute;top:calc(16.9cqh + var(--safe));left:2.5cqw;width:min(23cqw,13cqh);display:flex;flex-direction:column;padding:.5cqh 0 .7cqh;color:white;background:linear-gradient(#0c141dc2,#0d181eb3);border-radius:1.5cqw;z-index:2;border:1px solid #fff3}
+/* Match the 224 × 244 route canvas and its single line of text. */
+#roadbook,#instruments{--panel-width:min(23cqw,13cqh);--level-size:min(2.96cqw,1.57cqh);position:absolute;top:calc(16.9cqh + var(--safe));width:var(--panel-width);height:calc((var(--panel-width) - 2px)*244/224 + var(--level-size)*1.6 + 1.2cqh + 2px);display:flex;flex-direction:column;padding:.5cqh 0 .7cqh;color:white;background:linear-gradient(#0c141dc2,#0d181eb3);border-radius:1.5cqw;z-index:2;border:1px solid #fff3}
+#roadbook{left:2.5cqw}
 #roadbook canvas{display:block;width:100%;height:auto}
-#raceLevel{display:block;font-size:min(2.96cqw,1.57cqh);line-height:1.6;color:var(--rank);font-weight:800;letter-spacing:.045em}
+#raceLevel{display:block;font-size:var(--level-size);line-height:1.6;color:var(--rank);font-weight:800;letter-spacing:.045em}
 #roadbook.compact canvas{display:none}
 #roadbook.compact{width:19cqw;height:max(35px,5cqh)}
 #screen #advice{max-width:48cqw;font-size:min(3.08cqw,1.6cqh)}
@@ -207,8 +213,14 @@ aside div{border-top:1px solid #ffffff22;padding-top:.75em;margin-top:.75em}
     </button>
     <div id="count"></div>
     <div id="instruments">
-      <div><b id="speed">000</b><span><strong id="gear">1</strong><small>KM/H</small></span></div>
-      <div id="rpm"><i></i></div>
+      <svg id="gMeter" viewBox="0 0 100 100" role="img" aria-label="车辆加速度">
+        <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="2.6"/>
+        <circle id="gDot" cx="50" cy="50" r="7.5"/>
+      </svg>
+      <div id="speedometer">
+        <div><b id="speed">000</b><span><strong id="gear">1</strong><small>KM/H</small></span></div>
+        <div id="rpm"><i></i></div>
+      </div>
     </div>
     <div id="pad">
       <div id="rail" role="group" aria-label="左右滑动转向">
@@ -240,6 +252,6 @@ aside div{border-top:1px solid #ffffff22;padding-top:.75em;margin-top:.75em}
   <div id="loading"><div class="brand">RIDGE RUSH <b>RALLY</b></div><p>正在准备赛段…</p></div>
 </main>
 <aside><b>自动油门</b><div>左侧左右滑动转向<br>右侧下滑刹车<br>快速下滑手刹漂移<br>松开刹车自动加速</div><div>Esc　暂停<br>R　重新挑战</div><div>选车 ← →<br>选赛段 ↑ ↓<br>Enter　开始</div></aside>
-<script src="./rally.3713f73dde11.js"></script>
+<script src="./rally.b8639cc54803.js"></script>
 </body>
 </html>
