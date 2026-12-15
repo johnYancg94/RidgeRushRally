@@ -4,63 +4,97 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0c1014">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%230a1015'/%3E%3Cpath transform='translate(3,11)' d='M0 25 18 1h9L9 25zm14 0L32 1l10 24h-10l-3-9-6 9z' fill='%23d5ff39'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%230a1015'/%3E%3Cpath transform='translate(3,11)' d='M0 25 18 1h9L9 25zm14 0L32 1l10 24h-10l-3-9-6 9z' fill='%23ff5b2d'/%3E%3C/svg%3E">
 <title>Ridge Rush Rally · 山脊拉力赛</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ridge Rush">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<meta name="version" content="0.4.3">
+<meta name="version" content="0.5.0">
 <style>
+/* Portrait rally dashboard. All controls are scaled against the play surface. */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:none}
-:root{color-scheme:dark;--acid:#d5ff39;--smoke:#b4bdc0;--black:#0a0f13;--edge:rgba(239,246,252,.28);--safe: max(14px,env(safe-area-inset-top));--foot:max(19px,env(safe-area-inset-bottom));--type:Arial,"Microsoft YaHei",sans-serif}
-body{margin:0;overscroll-behavior:none;background:radial-gradient(ellipse at 50% 25%,#303c44 0,#171d21 42%,#080b0e 83%);color:white;font:500 14px var(--type);height:100vh;height:100dvh;overflow:hidden;display:grid;place-items:center}
-main{position:relative;width:min(100vw,63vh);width:min(100vw,63dvh);height:100%;overflow:hidden;isolation:isolate;box-shadow:0 0 60px #000a;container-type:size;background:#16212a;--s: min(5.2cqw,2.8cqh)}
-@media(max-width:640px) and (orientation:portrait){main{width:100vw}}
+:root{color-scheme:dark;--orange:#ff5b2d;--acid:#d8fc4e;--smoke:#b8c0c4;--black:#080d10;--edge:#f5f8fb40;--safe:max(12px,env(safe-area-inset-top));--foot:max(18px,env(safe-area-inset-bottom));--type:Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;overscroll-behavior:none;background:radial-gradient(ellipse at 50% 25%,#273132,#121718 44%,#080b0d 85%);color:white;font:500 14px var(--type);height:100vh;height:100dvh;overflow:hidden;display:grid;place-items:center}
+main{position:relative;width:min(100vw,63vh);width:min(100vw,63dvh);height:100%;overflow:hidden;isolation:isolate;box-shadow:0 0 70px #000a;container-type:size;background:#161c1a;--s:min(5.5cqw,3cqh)}
+@media(max-width:680px) and (orientation:portrait){main{width:100vw}}
 main>*{position:absolute}
 [hidden]{display:none!important}
-#view,#fx,#shading,#race,#menu,#sheet,#loading{inset:0;width:100%;height:100%}
-#fx,#shading{pointer-events:none}
-#shading{background:linear-gradient(180deg,#060e14d9,#030c17a1 18%,#06101600 38%,transparent 57%,#040a1099 68%,#080d12f7 84%,#060b0e)}
+#view,#shading,#race,#menu,#sheet,#loading,#info{inset:0;width:100%;height:100%}
+#shading{pointer-events:none;background:linear-gradient(180deg,#04090cef,#060a0e8a 19%,#090c0e00 33%,transparent 50%,#080d1094 61%,#090d10f7 73%,#080c0f 97%),radial-gradient(ellipse 92% 70%,transparent 41%,#0106076e)}
 button{border:0;background:none;color:inherit;cursor:pointer;padding:0;font-weight:700;font-family:var(--type);display:flex;justify-content:center;align-items:center;outline-offset:3px;transition:background .1s ease}
+button:focus-visible{outline:2px solid white}
 svg{width:1.55em;height:1.55em;fill:currentColor}
-button:active{opacity:.8}
-h1,h2,h3,p{margin:0}
-header{top:var(--safe);left:var(--s);right:var(--s);height:5.7cqh;display:flex;align-items:center;justify-content:space-between;z-index:4}
-.brand{display:flex;align-items:center;gap:.32em;font:1000 italic min(4.2cqw,2.46cqh) Arial,sans-serif;letter-spacing:-.035em;white-space:nowrap;-webkit-text-stroke:.4px currentColor}
-.brand svg{color:var(--acid);width:2.12em}
-.brand b{color:var(--acid);font-weight:1000}
-.header-btns,.choice,.row,.model,.eyebrow{display:flex;align-items:center}
-.header-btns{gap:1.4cqw}
-.header-btns button,.prev,.next{width:min(11.1cqw,6cqh);height:min(11.1cqw,6cqh);flex:none;border-radius:50%;border:1px solid var(--edge);background:#10191f66;font-size:min(3.65cqw,2cqh)}
-.prev,.next{border-radius:4px;background:#1f282e9c}
-.header-btns button:hover,.prev:hover,.next:hover{background:#68757666}
-#stages,#garage{position:absolute;left:var(--s);right:var(--s)}
-#stages{top:calc(8cqh + var(--safe))}
-#garage{bottom:var(--foot)}
-.eyebrow{gap:.6em;color:var(--acid);letter-spacing:.13em;font-size:min(3cqw,1.52cqh);font-weight:700;line-height:1.3}
-.eyebrow em,.eyebrow .muted{font:800 italic 1.16em Arial;letter-spacing:.025em}
-.dash{display:inline-block;height:.85em;width:.44em;transform:skewX(-20deg);background:var(--acid)}
-.muted{opacity:.65;color:#fff}
-.choice,.row{justify-content:space-between}
-.choice{margin:1.2cqh 0;gap:3.3cqw}
-#stageName,#carDetails{flex:1;white-space:nowrap}
-h1{font-size:min(7.7cqw,4.1cqh);font-weight:900;letter-spacing:.035em}
-#stageEnglish{font:700 italic min(3cqw,1.65cqh) Arial;letter-spacing:.13em;margin-top:.4em}
-#terrain,#feel{font-size:min(3.35cqw,1.79cqh);line-height:1.42;letter-spacing:.04em;color:#e0e6e8}
-#terrain{text-shadow:0 1px 5px #000,0 1px 8px #000;font-weight:600}
-#map{width:min(23cqw,12cqh);height:auto;filter:drop-shadow(0 1px 4px #02060999)}
-.model{gap:2cqw}
-h2{font-size:min(7.9cqw,4.3cqh);line-height:1.14;font-style:italic;font-weight:1000;letter-spacing:-.05em;-webkit-text-stroke:.015em}
-#drive{background:var(--acid);color:#0b1218;padding:.28em .44em;transform:skewX(-9deg);font:bold min(3cqw,1.65cqh) Arial}
-#feel{margin-top:.55cqh;color:#cad3d9}
+button:active{opacity:.77}
+h1,h2,h3,p,dl,dd{margin:0}
+header{top:var(--safe);left:var(--s);right:var(--s);height:5.55cqh;display:flex;align-items:center;justify-content:space-between;z-index:4}
+.brand{display:flex;align-items:center;gap:.33em;font:1000 italic min(4.31cqw,2.5cqh) Arial,sans-serif;letter-spacing:-.036em;white-space:nowrap;-webkit-text-stroke:.032em currentColor;transform:scaleX(.96);transform-origin:left}
+.brand svg{color:var(--orange);width:2.01em;height:1.31em}
+.brand b{color:var(--orange);font-weight:1000}
+.header-btns,.choice,.row,.eyebrow,.rowHeading,.garageLabel,#launchPanel,.switch,#selection,.legend,#inspect span{display:flex;align-items:center}
+.header-btns{gap:1.7cqw}
+.header-btns button,.prev,.next,#closeInfo{width:min(10.9cqw,5.98cqh);height:min(10.9cqw,5.98cqh);flex:none;border-radius:50%;border:1px solid var(--edge);background:#10191f55;font-size:min(3.65cqw,2cqh)}
+.header-btns button:hover,.prev:hover,.next:hover,#closeInfo:hover{background:#68757644}
+#menu{display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--safe) + 8.55cqh) var(--s) var(--foot)}
+#stages{display:flex;justify-content:space-between;align-items:center;text-shadow:0 1px 7px #020809ae}
+.eyebrow{gap:.86em;color:var(--orange);letter-spacing:.172em;font-size:min(2.91cqw,1.61cqh);font-weight:800;line-height:1.24;white-space:nowrap}
+.eyebrow strong{background:var(--orange);color:#0e0e0f;font:1000 italic 1em Arial;letter-spacing:.034em;padding:.165em .55em;transform:skewX(-8deg);text-shadow:none}
+.dash{width:4px;height:1em;background:var(--orange);transform:skewX(-14deg)}
+#stageEnglish{color:#e3e6e5;font-weight:800}
+h1{margin:.21em 0 .124em;font-size:min(8.81cqw,4.72cqh);font-weight:900;line-height:1.225;letter-spacing:.023em}
+#terrain{font-size:min(3.29cqw,1.8cqh);font-weight:650;line-height:1.4;color:#f2f0ec;white-space:pre;letter-spacing:.022em}
+.route{display:flex;align-items:flex-end;flex-direction:column;gap:.53cqh}
+#map{width:min(34.5cqw,20cqh);height:auto;display:block;filter:drop-shadow(0 1px 3px #070908ab)}
+.legend{gap:1.03em;font-size:min(2.85cqw,1.55cqh);color:#e9ecec;white-space:nowrap;font-weight:650}
+.legend span:nth-child(-n+2):before{content:"";display:inline-block;width:.55em;margin-right:.41em;height:.55em;background:white;transform:rotate(45deg) translateY(-.1em)}
+.legend span:nth-child(2):before{background:var(--orange)}
+#inspect{position:relative;flex:1;min-height:0;cursor:grab}
+#inspect:active{cursor:grabbing}
+#inspect span{pointer-events:none;position:absolute;bottom:1.4cqh;left:50%;transform:translateX(-50%);font:700 min(2.71cqw,1.46cqh) Arial;gap:.35em;color:#f0f2f0df;letter-spacing:.076em;filter:drop-shadow(0 1px 3px #000c)}
+#inspect svg{width:2.55em}
+.choice,.row,.rowHeading,.garageLabel,#launchPanel{justify-content:space-between}
+#garage{padding-bottom:.58cqh;text-shadow:0 1px 6px #03070877}
+#make{letter-spacing:.106em}
+#make span{color:#f4f0eb;font-weight:700;border-left:1px solid #ffffff71;padding-left:.75em;letter-spacing:.056em}
+#selection{margin-right:-.66cqw}
+#selection button{width:6.3cqw;height:4.26cqh;position:relative}
+#selection button:after{content:"";width:4.85cqw;height:max(3px,.47cqh);background:#ffffff4f;transform:skewX(-23deg)}
+#selection [aria-pressed=true]:after{background:var(--orange)}
+.switch{gap:1.25cqw}
+.prev,.next{border-radius:3px;background:#232b2e72}
+h2{font-size:min(7.26cqw,3.89cqh);font-style:italic;font-weight:1000;white-space:nowrap;line-height:1.16;letter-spacing:-.041em;-webkit-text-stroke:.018em}
+#feel{font-size:min(3.3cqw,1.83cqh);line-height:1.54;letter-spacing:.032em;color:#d6dcde;margin-top:.39cqh}
+#ratings{width:100%;display:grid;grid-template-columns:1.2fr 1.17fr 1.11fr .825fr .19fr;align-items:center;text-align:left;margin:2.16cqh 0 2.66cqh;border-block:1px solid #ffffff2e;padding:1.97cqh 0 2.03cqh;gap:1cqw;white-space:nowrap}
+#ratings small,#bestBox{display:block;color:#aeb8be;font-size:min(3.01cqw,1.64cqh);font-weight:600;line-height:1.29}
+#ratings small{margin-bottom:.45cqh}
+#ratings b{display:inline-block;font:900 italic min(5.47cqw,3cqh)/1.1 Arial;letter-spacing:-.048em}
+#ratings sub{font:700 min(2.56cqw,1.5cqh) Arial;vertical-align:baseline;color:#bfc6ca}
+#ratings svg{width:4.6cqw;color:#b9c2c7;justify-self:end}
+#record{display:block;color:white;font:800 italic min(4.45cqw,2.46cqh) Arial;letter-spacing:.024em;margin-top:.51cqh}
+.primary{width:100%;background:var(--orange);color:white;height:min(7.68cqh,16cqw);font:900 min(4.59cqw,2.54cqh) var(--type);letter-spacing:.092em;gap:1.32em;clip-path:polygon(3.5% 0,100% 0,96.5% 100%,0 100%);text-shadow:0 1px 3px #6e1d1440}
+.primary svg{width:1.58em}
+#start{width:62%}
+.primary:hover{background:#ff7149}
+#launchPanel{padding-bottom:.1cqh}
 .row{margin:1.8cqh 0;border-top:1px solid #fff3;padding-top:1.32cqh;font-size:min(3.3cqw,1.7cqh);color:#c3cdd1}
-.row span+span,.row b{font:bold italic 1.2em Arial;color:#fff;letter-spacing:.045em}
-.primary{width:100%;position:relative;background:var(--acid);color:#0a1216;height:min(7.5cqh,16cqw);font-size:min(4.7cqw,2.5cqh);font-weight:900;letter-spacing:.1em;clip-path:polygon(3% 0,100% 0,100% 78%,97% 100%,0 100%,0 22%)}
-.primary span{position:absolute;right:6%;font:900 italic 1em Arial;letter-spacing:-.12em}
-.primary:hover{background:#e5ff86}
-#timebox,#pause,#race,[data-mode=run] #menu,[data-mode=run] .brand{display:none}
+.row b{font:bold italic 1.2em Arial;color:#fff;letter-spacing:.045em}
+#info{z-index:9;display:grid;place-items:center;padding:var(--safe) 0 var(--foot);background:#02070bcc}
+#info .panel,#info .panel *{touch-action:pan-y}
+#info .rowHeading{position:sticky;top:-.1px;z-index:1;background:#0d1316;box-shadow:0 -5cqw #0d1316,0 1cqh #0d1316}
+#info .panel{max-height:calc(100cqh - var(--safe) - var(--foot) - 2cqh);overflow-y:auto;overscroll-behavior:contain;padding:5cqw 5.3cqw 6cqw;border-color:var(--orange);background:#0d1316fa}
+#info h3{margin:0;font-size:min(6.5cqw,3.52cqh);line-height:1.23}
+#closeInfo{margin:0}
+#howTo>div{margin-top:2.32cqh;border-top:1px solid #fff2;padding-top:1.38cqh}
+#howTo b{color:#ff825c;font-size:min(3.86cqw,2.16cqh)}
+#howTo p,#specPanel p,#motorType{font-size:min(3.44cqw,1.87cqh);line-height:1.67;color:#d8dddf;margin-top:.42cqh}
+#specPanel p{font-size:min(3.14cqw,1.74cqh);color:#a5afb4;margin-top:1.66cqh}
+#curve{width:100%;height:auto;display:block;margin:1.72cqh 0 .77cqh}
+.legend span:last-child:nth-child(3){margin-left:auto}
+dl{display:grid;grid-template-columns:1fr auto;gap:1.42cqh 0;margin-top:2.8cqh;color:#acb7bd;font-size:min(3.47cqw,1.97cqh)}
+dd{text-align:right;font-weight:650;color:white}
+#stats{z-index:8;position:absolute;top:calc(var(--safe) + 25cqh);right:2.5cqw;background:#030709ae;padding:5px 7px;font:600 11px monospace;color:#ebf4d7;pointer-events:none}
+#timebox,#pause,#race,[data-mode=run] #menu,[data-mode=run] .brand,[data-mode=run] #guide{display:none}
 [data-mode=run] #race,[data-mode=run] #timebox{display:block}
 [data-mode=run] #pause{display:flex}
 [data-mode=run] header{height:5.3cqh;left:3.5cqw;right:3.5cqw}
@@ -107,20 +141,6 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
 .panel button{margin-top:1.7cqh}
 .panel .secondary,#home{width:100%;color:white;background:#ffffff0d;border:1px solid var(--edge);height:6cqh;font:700 min(4cqw,2.2cqh) var(--type);clip-path:none}
 #loading{background:#10171c;flex-direction:column;gap:14px;padding:9cqw;line-height:1.6}
-aside{position:fixed;left:calc(50vw + 36dvh);top:50%;transform:translateY(-50%);font-size:13px;line-height:2.15;color:#b1bdc3;display:none}
-aside b{font-style:italic;color:#e3eaed}
-aside div{border-top:1px solid #ffffff22;padding-top:.75em;margin-top:.75em}
-@media(min-aspect-ratio:6/5) and (min-width:780px){aside{display:block}}
-@media(orientation:landscape) and (max-height:500px){:root{--safe:4px;--foot:6px}}
-#screen:has(#sheet:not([hidden])) #race,#screen:has(#sheet:not([hidden])) header{visibility:hidden}
-@media(max-aspect-ratio:2/5){#feel{letter-spacing:0;font-size:3.14cqw}}
-@media(prefers-reduced-motion:reduce){#fx{display:none}}
-
-.preferences{display:flex;align-items:center;justify-content:space-between;margin:1.9cqh 0 1.55cqh;gap:1.4cqw}
-#bestBox{text-align:right;font-size:min(2.9cqw,1.5cqh);color:#b8c6cb}
-#record{display:block;color:white;font:800 italic min(4.2cqw,2.16cqh) Arial;margin-top:.3cqh}
-#drivingTip{font-size:min(3.25cqw,1.75cqh);font-weight:700;line-height:1.75;color:#eef1f2}
-#drivingTip b{color:var(--acid);margin-right:.35em}
 #pad{position:absolute;inset:auto 2.8cqw max(4.8cqh,calc(var(--foot) + 1.2cqh)) 4cqw;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none;--pedal:#ffcf57}
 #rail,#brake{position:relative;pointer-events:auto;display:flex;align-items:center;background:linear-gradient(110deg,#121c24ce,#091219bd);border:1px solid #e5f5ff8c;box-shadow:0 2px 9px #03061033;border-radius:3.5cqw;color:white}
 #rail{width:59cqw;height:min(19.5cqw,9.2cqh);cursor:ew-resize;justify-content:space-between}
@@ -156,14 +176,6 @@ aside div{border-top:1px solid #ffffff22;padding-top:.75em;margin-top:.75em}
 #pad.sliding #brake{background:#481e15e0}
 #screen #advice.apex{color:var(--acid);background:#0c191be0}
 
-#level{margin-left:auto;background:#101920cf;border-radius:3px;padding:.33em .68em;color:var(--rank);font-weight:800;letter-spacing:.065em}
-#ratings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3.1cqw;margin-top:1.64cqh;border-top:1px solid #fff3;padding-top:1.13cqh}
-#ratings small{display:block;color:#c8d2d7;font-size:min(2.97cqw,1.59cqh);font-weight:600}
-#ratings b{display:inline-block;font:900 italic min(5.2cqw,2.8cqh)/1.26 Arial}
-#ratings sub{font:700 min(2.63cqw,1.47cqh) Arial;vertical-align:baseline;color:#becad1}
-#ratings i{display:block;height:3px;background:linear-gradient(90deg,var(--acid) var(--value),#5360649c var(--value));margin-top:.22cqh}
-#garage .choice{margin: .64cqh 0}
-#garage .preferences{margin:1.45cqh 0 1.26cqh}
 /* Match the 224 × 244 route canvas and its single line of text. */
 #roadbook,#instruments{--panel-width:min(21.7cqw,12.2cqh);--level-size:min(2.96cqw,1.57cqh);position:absolute;top:var(--row);width:var(--panel-width);height:calc((var(--panel-width) - 2px)*244/224 + var(--level-size)*1.6 + 1.2cqh + 2px);display:flex;flex-direction:column;padding:.5cqh 0 .7cqh;color:white;background:linear-gradient(#0c141dc2,#0d181eb3);border-radius:1.5cqw;z-index:2;border:1px solid #fff3}
 #roadbook{left:2.5cqw}
@@ -172,61 +184,88 @@ aside div{border-top:1px solid #ffffff22;padding-top:.75em;margin-top:.75em}
 #roadbook.compact canvas{display:none}
 #roadbook.compact{width:19cqw;height:max(35px,5cqh)}
 #screen #advice{max-width:49cqw;font-size:min(3.08cqw,1.6cqh)}
-@media(max-height:640px){#ratings{margin-top:.6cqh;padding-top:.6cqh}#garage .preferences{margin:.8cqh 0}}
+
+#screen:has(#sheet:not([hidden])) #race,#screen:has(#sheet:not([hidden])) header{visibility:hidden}
+#trackbar b{position:absolute;width:2px;height:7px;top:-2px;background:#fff9}
+#trackbar b:first-of-type{left:29.94%}
+#trackbar b:last-of-type{left:66%}
+#raceLevel{color:#e9e7dc}
+#loading{overflow:hidden}
+#reload{width:53cqw;min-height:44px}
+#loading:has(#reload:not([hidden])) .loading-line{display:none}
+.loading-line{width:55cqw;height:2px;background:#344047;position:relative;overflow:hidden}
+.loading-line:after{content:"";position:absolute;width:39%;top:0;left:0;height:2px;background:var(--orange);animation:acquire 1.35s ease-in-out infinite}
+@keyframes acquire{from{transform:translateX(-110%)}to{transform:translateX(315%)}}
+#loading p{font-size:min(3.65cqw,2cqh);color:#bdc6cb;text-align:center}
+#sheet .panel{border-top-color:var(--orange)}
+@media(max-height:690px){#ratings{margin:1.48cqh 0 1.64cqh;padding:1.52cqh 0}#menu{padding-top:calc(var(--safe) + 7.33cqh)}}
+@media(orientation:landscape) and (max-height:520px){:root{--safe:5px;--foot:6px}}
+@media(prefers-reduced-motion:reduce){.loading-line:after{animation:none}}
 
 </style>
 </head>
 <body>
 <main id="screen" data-mode="menu">
   <canvas id="view" aria-label="拉力赛实景"></canvas>
-  <canvas id="fx" aria-hidden="true"></canvas>
   <div id="shading"></div>
   <header>
     <div class="brand"><svg viewBox="0 0 42 26"><path d="M0 25 18 1h9L9 25zm14 0L32 1l10 24h-10l-3-9-6 9z"/></svg>RIDGE RUSH <b>RALLY</b></div>
     <div id="timebox"><span id="timer">00:00.00</span><small id="left"></small></div>
     <div class="header-btns">
+      <button id="guide" aria-label="驾驶说明"><svg viewBox="0 0 24 24"><path d="M7.4 8a4.7 4.7 0 0 1 9.2.8c0 3.4-4.6 3.3-4.6 6.3M12 19v.2" fill="none" stroke="currentColor" stroke-width="2.55" stroke-linecap="round"/></svg></button>
       <button id="sound" aria-label="关闭声音"></button>
       <button id="pause" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
     </div>
   </header>
   <section id="menu">
-    <section id="stages">
-      <div class="eyebrow"><span class="dash"></span>赛段 <em id="stageNum">01</em><span class="muted"> / 03</span><span id="level"></span></div>
-      <div class="choice">
-        <button class="prev" id="prevStage" aria-label="上一赛段"></button>
-        <div id="stageName"><h1></h1><div id="stageEnglish"></div></div>
-        <canvas id="map" width="220" height="150"></canvas>
-        <button class="next" id="nextStage" aria-label="下一赛段"></button>
+    <section id="stages" aria-label="赛段概况">
+      <div id="stageName">
+        <div class="eyebrow"><strong>SS 01</strong><span id="stageEnglish">ALDER PASS</span></div>
+        <h1>杉岚林道</h1>
+        <div id="terrain"></div>
       </div>
-      <div id="terrain"></div>
+      <div class="route"><canvas id="map" width="326" height="136" aria-label="赛段路线图"></canvas>
+        <div class="legend"><span>碎石 64%</span><span>柏油 36%</span></div>
+      </div>
     </section>
-    <section id="garage">
-      <div class="eyebrow"><span class="dash"></span>赛车 <em id="carNum">01</em><span class="muted"> / 03</span></div>
+    <div id="inspect" aria-label="拖动查看赛车不同角度">
+      <span><svg viewBox="0 0 32 17"><path d="M24 3c4 1 6 3 6 5.5C30 12 24 15 16 15S2 12 2 8.5C2 5 8 2 16 2h3m-4-2 4 2-4 3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>360°</span>
+    </div>
+    <section id="garage" aria-label="赛车选择">
+      <div class="garageLabel">
+        <div class="eyebrow" id="make"></div>
+        <div id="selection" aria-label="选择赛车">
+          <button aria-label="Mini Cooper S"></button><button aria-label="Fulvia Coupé HF"></button><button aria-label="Polo GTI R5"></button>
+        </div>
+      </div>
       <div class="choice">
-        <button class="prev" id="prevCar" aria-label="上一辆车"></button>
-        <div id="carDetails"><div class="model"><h2></h2><b id="drive"></b></div><div id="feel"></div></div>
-        <button class="next" id="nextCar" aria-label="下一辆车"></button>
+        <div id="carDetails"><h2></h2></div>
+        <div class="switch">
+          <button class="prev" id="prevCar" aria-label="上一辆车"></button>
+          <button class="next" id="nextCar" aria-label="下一辆车"></button>
+        </div>
       </div>
-      <section id="ratings" aria-label="车辆性能">
-        <div><small>零百加速</small><b id="accel"></b> <sub>s</sub><i></i></div>
-        <div><small>极速</small><b id="vmax"></b> <sub>km/h</sub><i></i></div>
-        <div><small>操控</small><b id="steerScore"></b> <sub>/100</sub><i></i></div>
-        <div><small>抓地力</small><b id="traction"></b> <sub>/100</sub><i></i></div>
-      </section>
-      <div class="preferences">
-        <div id="drivingTip"><b>左手</b> 左右滑动转向<br><b>右手</b> 下滑刹车，快滑漂移</div>
+      <div id="feel"></div>
+      <button id="ratings" aria-label="查看赛车详细参数">
+        <span><small>最大功率</small><b id="power"></b> <sub>PS</sub></span>
+        <span><small>峰值扭矩</small><b id="torque"></b> <sub>Nm</sub></span>
+        <span><small>车重</small><b id="mass"></b> <sub>kg</sub></span>
+        <span><small>驱动</small><b id="drive"></b></span>
+        <svg viewBox="0 0 24 24"><path d="m8 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.3"/></svg>
+      </button>
+      <div id="launchPanel">
         <div id="bestBox">个人最佳<b id="record"></b></div>
+        <button class="primary" id="start">开始比赛<svg viewBox="0 0 32 24"><path d="m4 3 8 9-8 9m11-18 8 9-8 9" fill="none" stroke="currentColor" stroke-width="4"/></svg></button>
       </div>
-      <button class="primary" id="start">开始比赛<span>❯❯❯</span></button>
     </section>
   </section>
   <section id="race">
-    <div id="trackbar"><i></i></div>
+    <div id="trackbar"><i></i><b></b><b></b></div>
     <div id="pace"><svg viewBox="0 0 52 52"></svg><strong></strong><span></span></div>
     <div id="advice"></div>
     <button id="roadbook" aria-label="收起路线预览">
       <canvas id="routeAhead" width="224" height="244"></canvas>
-      <span id="raceLevel"></span>
+      <span id="raceLevel">碎石</span>
     </button>
     <div id="startLights" hidden aria-hidden="true"><i></i><i></i><i></i></div>
     <div id="count"></div>
@@ -258,6 +297,25 @@ aside div{border-top:1px solid #ffffff22;padding-top:.75em;margin-top:.75em}
       </div>
     </div>
   </section>
+  <section id="info" hidden role="dialog" aria-modal="true" aria-labelledby="infoHeading">
+    <div class="panel guide-panel">
+      <div class="rowHeading"><h3 id="infoHeading"></h3><button id="closeInfo" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+      <div id="howTo">
+        <div><b>手刹起步</b><p>按住右下圆钮，等领航员倒数五秒。绿灯松手，全油起跑。提前超过 0.25 秒松手会罚时 5 秒。</p></div>
+        <div><b>左手转向</b><p>在横条上左右滑动，松手回正。速度越快，转向幅度越要小。</p></div>
+        <div><b>右手刹车</b><p>下滑越远，刹车越重。松开恢复自动油门，入弯前记得自己减速。</p></div>
+        <div><b>手刹漂移</b><p>刹车时再快速下滑也能短拉手刹。滑到底或按住圆钮可持续漂移，上推缓松，抬手立即释放。</p></div>
+        <div><b>路书</b><p>数字 1 最急，6 最缓。看准内侧绿桩再切弯。右上圆点显示加速、刹车和转弯时的惯性方向。</p></div>
+      </div>
+      <div id="specPanel">
+        <div id="motorType"></div>
+        <canvas id="curve" width="660" height="254" aria-label="功率与扭矩曲线"></canvas>
+        <div class="legend"><span>功率 PS</span><span>扭矩 Nm</span><span>转速 rpm</span></div>
+        <dl id="specList"></dl>
+        <p>比赛自动换挡。动力曲线、加速和极速为游戏模拟值。</p>
+      </div>
+    </div>
+  </section>
   <section id="sheet" hidden>
     <div class="panel">
       <div class="eyebrow"><span class="dash"></span><span id="panelStage"></span></div>
@@ -268,9 +326,23 @@ aside div{border-top:1px solid #ffffff22;padding-top:.75em;margin-top:.75em}
       <button id="home">返回选车</button>
     </div>
   </section>
-  <div id="loading"><div class="brand">RIDGE RUSH <b>RALLY</b></div><p>正在准备赛段…</p></div>
+  <div id="loading">
+    <div class="brand">RIDGE RUSH <b>RALLY</b></div>
+    <div class="loading-line"></div>
+    <p role="status">正在准备杉岚林道…</p>
+    <button id="reload" class="primary" hidden>重新加载</button>
+  </div>
 </main>
-<aside><b>手刹起步</b><div>按住手刹开始倒计时<br>绿灯松手，抢跑罚时</div><div>左侧左右滑动转向<br>右侧下滑刹车<br>快划或拉到圆钮漂移<br>上推松手刹，抬手加速</div><div>Esc　暂停<br>R　重新挑战</div><div>选车 ← →<br>选赛段 ↑ ↓<br>Enter　开始</div></aside>
-<script src="./rally.570f615621b0.js"></script>
+<script>
+  document.getElementById('reload').onclick=()=>location.reload();
+  document.addEventListener('error',event=>{
+    if(event.target?.tagName!=='SCRIPT')return;
+    document.querySelector('#loading p').textContent=location.protocol==='file:'?
+      '没有找到完整的游戏文件。请先解压整个网页包，再打开 index.html。':
+      '赛段下载中断。请检查网络连接后重新加载。';
+    document.getElementById('reload').hidden=false;
+  },true);
+</script>
+<script src="./rally.c92fdfa09098.js"></script>
 </body>
 </html>
