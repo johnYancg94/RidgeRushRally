@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Ridge Rush">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<meta name="version" content="0.5.3">
+<meta name="version" content="0.6.0">
 <style>
 /* Portrait rally dashboard. All controls are scaled against the play surface. */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:none}
@@ -232,7 +232,9 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
 #trackbar b:first-of-type{left:29.94%}
 #trackbar b:last-of-type{left:66%}
 #raceLevel{color:#e9e7dc}
-#loading{overflow:hidden}
+#loading{overflow:hidden;z-index:15}
+#menu[aria-busy=true]:after{content:"";position:absolute;inset:0;pointer-events:auto;background:#0b131870;animation:loadingShade .14s .14s both}
+@keyframes loadingShade{from{opacity:0}to{opacity:1}}
 #reload{width:53cqw;min-height:44px}
 #loading:has(#reload:not([hidden])) .loading-line{display:none}
 .loading-line{width:55cqw;height:2px;background:#344047;position:relative;overflow:hidden}
@@ -261,6 +263,55 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
 #howTo h4{font-size:min(4.45cqw,2.56cqh);letter-spacing:.035em;margin:2.35cqh 0 .35cqh}
 #howTo h4+div,#howTo h4~.one+.two{margin-top:.16cqh;padding-top:.78cqh;border:0}
 
+/* Stage roadbook. The summary and the four photo strips use the same legend. */
+#stages{position:relative}
+#stageName .eyebrow{gap:.7em;letter-spacing:.117em;font-size:min(2.62cqw,1.45cqh)}
+.stageChoice,.tourTitle{display:flex;gap:min(2.55cqw,1.31cqh);align-items:center}
+.tier{--rank:#a5d5f1;display:inline-flex;align-items:center;font-size:min(2.78cqw,1.52cqh);line-height:1.28;letter-spacing:.04em;padding:.16em .53em;border:1px solid color-mix(in srgb,var(--rank) 45%,transparent);border-radius:3px;color:var(--rank);background:#060c10b8;font-weight:800;white-space:nowrap;text-shadow:none}
+.tier[data-level="1"]{--rank:#ccf776}
+.tier[data-level="2"]{--rank:#ffce80}
+.tier[data-level="3"]{--rank:#ff8762}
+#stageTitle{font-size:min(7.94cqw,4.42cqh);white-space:nowrap}
+#chooseStage{gap:.11em;background:#10171cb5;padding:.34em .38em .34em .56em;border-radius:4px;border:1px solid #fff5;color:#f4f6f7;font-size:min(3.08cqw,1.74cqh);white-space:nowrap}
+#chooseStage:after{content:"";position:absolute;inset:-.6cqh 0;z-index:1}
+#chooseStage svg{color:var(--orange);width:1.07em;height:1.07em}
+#stages[data-stage="cloud"] .legend span:nth-child(2):before{background:#7acaff}
+#stages[data-stage="canyon"] .legend span:nth-child(2):before{background:#ffb265}
+#itinerary{inset:0;z-index:11;display:flex;flex-direction:column;padding:var(--safe) var(--s) var(--foot);background:radial-gradient(ellipse at 77% 4%,#24303897,transparent 65%),linear-gradient(#0c1318fa,#0a0f12fa)}
+.tourHead{display:flex;align-items:center;justify-content:space-between;margin:1.2cqh 0 2.66cqh}
+#itineraryName{font-size:min(8.84cqw,4.67cqh);margin:.61cqh 0 0;line-height:1.22}
+#closeTour{width:max(42px,min(11.9cqw,6.3cqh));aspect-ratio:1;border:1px solid var(--edge);border-radius:50%;background:#04090d4a}
+#tourGrid{flex:1;display:grid;grid-template-rows:repeat(4,minmax(19cqw,1fr));gap:1.46cqh;overflow:auto;overscroll-behavior:contain;padding:0 0 1.16cqh;scrollbar-width:none}
+#tourGrid,#tourGrid *{touch-action:pan-y}
+.tourRow{position:relative;display:flex;justify-content:space-between;text-align:left;align-items:flex-end;width:100%;padding:min(4.05cqw,2.14cqh);isolation:isolate;overflow:hidden;background-color:#18252c;background-position:center;background-size:cover;border-radius:5px;box-shadow:inset 0 0 0 1px #fff3;outline-offset:-3px}
+.tourRow:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#06090dbf 0%,#06090d1a 52%,#06090d14),linear-gradient(0deg,#060a0ee3,#060a0e1e 57%,transparent)}
+.tourRow[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--orange)}
+.tourRow[aria-pressed=true]:after{content:"";position:absolute;top:0;left:0;width:1.22cqw;height:100%;background:var(--orange)}
+.rowInfo{display:flex;flex-direction:column;text-shadow:0 1px 4px #000b}
+.tourCode{display:flex;align-items:center;gap:.71em;font:800 italic min(2.62cqw,1.53cqh) Arial;letter-spacing:.123em;color:#f4f2ed}
+.tourCode em{width:1.6em;height:1px;background:#ffffffb8}
+.tourTitle{font-size:min(6.65cqw,3.71cqh);font-weight:900;line-height:1.17;letter-spacing:.032em;margin:.86cqh 0 1.2cqh}
+.tourFacts{display:flex;align-items:center;gap:.637em;font-size:min(3.05cqw,1.714cqh);font-weight:650;color:#eeeff0;white-space:nowrap}
+.tourFacts i{width:.24em;height:.24em;border-radius:50%;background:#ffffffa8}
+.tourGraph{width:32%;display:flex;align-items:flex-end;flex-direction:column;gap:1.167cqh;filter:drop-shadow(0 2px 5px #030609b3)}
+.tourGraph canvas{width:100%;height:auto;display:block}
+.tourGraph small{font-size:min(2.74cqw,1.52cqh);font-weight:600;color:#e9edf0;white-space:pre}
+#graduate{margin-bottom:1.36cqh}
+#raceLevel[data-low]{color:#ffce79}
+
+/* Keep teaching under the car and outside both touch targets. */
+#lesson{--signal:#ffd47a;position:absolute;pointer-events:none;bottom:max(15.6cqh,calc(var(--foot) + 11.25cqh));left:4cqw;width:69cqw;display:flex;align-items:center;gap:2.6cqw;padding:.89cqh 3.35cqw 1.121cqh;background:linear-gradient(115deg,#080f15ee,#101820d6);border:1px solid #cfdeea3b;box-shadow:0 3px 14px #0003;border-radius:6px}
+[data-control=single] #lesson{left:12.5cqw;width:75cqw;bottom:max(20.55cqh,calc(var(--foot) + 14.16cqh))}
+#lesson[data-icon=brake]{--signal:#ff905e}
+#lesson[data-icon=done]{--signal:var(--acid)}
+#lessonMark{width:min(6.7cqw,3.6cqh);height:min(6.7cqw,3.6cqh);flex:none;color:var(--signal)}
+#lessonTitle,#lessonText{display:block;line-height:1.37;white-space:nowrap}
+#lessonTitle{font-size:min(3.84cqw,2.04cqh);font-weight:800}
+#lessonText{color:#d9dfe1;font-size:min(3.26cqw,1.71cqh);font-weight:600}
+.lessonSteps{position:absolute;display:flex;bottom:0;left:3%;width:94%;gap:.92cqw}
+.lessonSteps i{height:max(2px,.23cqh);flex:1;background:#ffffff33}
+.lessonSteps .passed{background:var(--signal)}
+
 </style>
 </head>
 <body>
@@ -279,8 +330,12 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
   <section id="menu">
     <section id="stages" aria-label="赛段概况">
       <div id="stageName">
-        <div class="eyebrow"><strong>SS 01</strong><span id="stageEnglish">ALDER PASS</span></div>
-        <h1>杉岚林道</h1>
+        <div class="eyebrow"><strong>SS 02</strong><span id="stageEnglish">ALDER PASS</span><span class="tier" id="tier"></span></div>
+        <div class="stageChoice"><h1 id="stageTitle">杉岚林道</h1>
+          <button id="chooseStage" aria-haspopup="dialog" aria-controls="itinerary" aria-expanded="false">
+            选赛段<svg viewBox="0 0 24 24"><path d="m8 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+          </button>
+        </div>
         <div id="terrain"></div>
       </div>
       <div class="route"><canvas id="map" width="326" height="136" aria-label="赛段路线图"></canvas>
@@ -294,7 +349,7 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
       <div class="garageLabel">
         <div class="eyebrow" id="make"></div>
         <div id="selection" aria-label="选择赛车">
-          <button aria-label="Mini Cooper S"></button><button aria-label="Fulvia Coupé HF"></button><button aria-label="Polo GTI R5"></button>
+          <button aria-label="Mini Cooper S"></button><button aria-label="Fulvia Coupé HF"></button><button aria-label="Polo GTI R5"></button><button aria-label="Rally 037"></button>
         </div>
       </div>
       <div class="choice">
@@ -321,7 +376,7 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
             <svg viewBox="0 0 32 22" aria-hidden="true"><path d="M1 12h18M26 2v12" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="7" y="7" width="6" height="10" rx="2"/><rect x="21" y="4" width="10" height="4" rx="1.5"/><circle cx="26" cy="17.5" r="3.1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>双手
           </button>
         </div>
-        <button class="primary" id="start">开始比赛<svg viewBox="0 0 32 24"><path d="m4 3 8 9-8 9m11-18 8 9-8 9" fill="none" stroke="currentColor" stroke-width="4"/></svg></button>
+        <button class="primary" id="start"><span>开始比赛</span><svg viewBox="0 0 32 24"><path d="m4 3 8 9-8 9m11-18 8 9-8 9" fill="none" stroke="currentColor" stroke-width="4"/></svg></button>
       </div>
     </section>
   </section>
@@ -329,6 +384,11 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
     <div id="trackbar"><i></i><b></b><b></b></div>
     <div id="pace"><svg viewBox="0 0 52 52"></svg><strong></strong><span></span></div>
     <div id="advice"></div>
+    <aside id="lesson" hidden aria-live="polite" aria-atomic="true">
+      <svg id="lessonMark" viewBox="0 0 32 32" aria-hidden="true"></svg>
+      <div><b id="lessonTitle"></b><span id="lessonText"></span></div>
+      <div class="lessonSteps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </aside>
     <button id="roadbook" aria-label="收起路线预览">
       <canvas id="routeAhead" width="224" height="244"></canvas>
       <span id="raceLevel">碎石</span>
@@ -417,6 +477,18 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
       </div>
     </div>
   </section>
+  <section id="itinerary" hidden role="dialog" aria-modal="true" aria-labelledby="itineraryName">
+    <div class="tourHead">
+      <div>
+        <div class="eyebrow"><span class="dash"></span>STAGE SELECT</div>
+        <h3 id="itineraryName">选择赛段</h3>
+      </div>
+      <button id="closeTour" aria-label="关闭赛段选择">
+        <svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+    <div id="tourGrid" role="group" aria-label="按难度从低到高排列"></div>
+  </section>
   <section id="sheet" hidden>
     <div class="panel">
       <div class="eyebrow"><span class="dash"></span><span id="panelStage"></span></div>
@@ -424,6 +496,7 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
       <div id="result" hidden><div id="finalTime"></div><div id="penaltyResult" hidden></div><div class="row"><span id="personal"></span><b id="panelRecord"></b></div></div>
       <div id="pauseModes" class="control-switch" role="group" aria-label="操控模式"></div>
       <button class="primary" id="resume">继续比赛</button>
+      <button class="primary" id="graduate" hidden>前往赤岩峡谷</button>
       <button class="primary" id="retry">重新挑战</button>
       <button id="home">返回选车</button>
     </div>
@@ -431,7 +504,7 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
   <div id="loading">
     <div class="brand">RIDGE RUSH <b>RALLY</b></div>
     <div class="loading-line"></div>
-    <p role="status">正在准备杉岚林道…</p>
+    <p role="status">正在准备赛段…</p>
     <button id="reload" class="primary" hidden>重新加载</button>
   </div>
 </main>
@@ -445,6 +518,6 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
     document.getElementById('reload').hidden=false;
   },true);
 </script>
-<script src="./rally.c07637d0a7c8.js"></script>
+<script src="./rally.760ea9ec8ca5.js"></script>
 </body>
 </html>
