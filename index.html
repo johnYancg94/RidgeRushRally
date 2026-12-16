@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Ridge Rush">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<meta name="version" content="0.6.1">
+<meta name="version" content="0.6.2">
 <style>
 /* Portrait rally dashboard. All controls are scaled against the play surface. */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:none}
@@ -122,6 +122,11 @@ dd{text-align:right;font-weight:650;color:white}
 #instruments,#roadbook,#trackbar{contain:size layout style}
 #race{contain:layout style}
 #timer{display:block;contain:layout style}
+#left{contain:layout style}
+/* The timer is one line. Isolate digit changes without fixing its font size. */
+@supports (height:1lh){
+ #timer{height:1lh;contain:size layout style}
+}
 #gMeter{contain:size layout style}
 #trackbar i,#rpm i,#stickBall,#rail b{will-change:transform}
 /* Keep the gradient in game coordinates. Skip its transparent centre so
@@ -543,6 +548,6 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
     document.getElementById('reload').hidden=false;
   },true);
 </script>
-<script src="./rally.c9ac571946e2.js"></script>
+<script src="./rally.bcc8f0c19dd7.js"></script>
 </body>
 </html>
