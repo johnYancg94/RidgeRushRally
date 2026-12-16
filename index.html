@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Ridge Rush">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<meta name="version" content="0.6.0">
+<meta name="version" content="0.6.1">
 <style>
 /* Portrait rally dashboard. All controls are scaled against the play surface. */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:none}
@@ -19,6 +19,11 @@
 body{margin:0;overscroll-behavior:none;background:radial-gradient(ellipse at 50% 25%,#273132,#121718 44%,#080b0d 85%);color:white;font:500 14px var(--type);height:100vh;height:100dvh;overflow:hidden;display:grid;place-items:center}
 main{position:relative;width:min(100vw,63vh);width:min(100vw,63dvh);height:100%;overflow:hidden;isolation:isolate;box-shadow:0 0 70px #000a;container-type:size;background:#161c1a;--s:min(5.5cqw,3cqh)}
 @media(max-width:680px) and (orientation:portrait){main{width:100vw}}
+/* An opaque, edge-to-edge game covers both the backdrop and the outer shadow. */
+@media(max-width:680px) and (orientation:portrait),(max-aspect-ratio:63/100){
+ body{background:#161c1a}
+ main{box-shadow:none}
+}
 main>*{position:absolute}
 [hidden]{display:none!important}
 #view,#shading,#race,#menu,#sheet,#loading,#info{inset:0;width:100%;height:100%}
@@ -104,13 +109,33 @@ h2{font-size:min(7.26cqw,3.89cqh);font-style:italic;font-weight:1000;white-space
 .legend span:last-child:nth-child(3){margin-left:auto}
 dl{display:grid;grid-template-columns:1fr auto;gap:1.42cqh 0;margin-top:2.8cqh;color:#acb7bd;font-size:min(3.47cqw,1.97cqh)}
 dd{text-align:right;font-weight:650;color:white}
-#stats{z-index:8;position:absolute;top:calc(var(--safe) + 25cqh);right:2.5cqw;background:#030709ae;padding:5px 7px;font:600 11px monospace;color:#ebf4d7;pointer-events:none}
+#stats{z-index:8;position:absolute;top:calc(var(--safe) + 24cqh);left:2.5cqw;border-radius:4px;background:#030709c9;padding:5px 7px;white-space:pre;font:600 min(2.75cqw,1.34cqh)/1.4 monospace;color:#ebf4d7;pointer-events:none}
+#stats:empty,[data-mode=menu] #stats,#stageStats:empty{display:none}
+#stageStats{margin:1.25cqh 0 .7cqh;padding:.86cqh 0;border-block:1px solid var(--edge);white-space:pre-wrap;font:600 min(2.74cqw,1.42cqh)/1.65 monospace;color:#c5d1d7;font-variant-numeric:tabular-nums}
 #timebox,#pause,#race,[data-mode=run] #menu,[data-mode=run] .brand,[data-mode=run] #guide{display:none}
 [data-mode=run] #race,[data-mode=run] #timebox{display:block}
 [data-mode=run] #pause{display:flex}
 [data-mode=run] header{height:5.3cqh;left:3.5cqw;right:3.5cqw}
 #race{--row:calc(var(--safe) + 7.6cqh)}
-[data-mode=run] #shading{background:linear-gradient(180deg,#02080fcc,transparent 22%,transparent 76%,#02070ab0)}
+/* Limit live text layout to its own HUD panel. */
+#timebox{width:55%;contain:inline-size layout style}
+#instruments,#roadbook,#trackbar{contain:size layout style}
+#race{contain:layout style}
+#timer{display:block;contain:layout style}
+#gMeter{contain:size layout style}
+#trackbar i,#rpm i,#stickBall,#rail b{will-change:transform}
+/* Keep the gradient in game coordinates. Skip its transparent centre so
+   software compositors only blend the top and bottom instrument bands. */
+[data-mode=run] #shading{--tint:linear-gradient(180deg,#02080fcc,transparent 22%,transparent 76%,#02070ab0);background:var(--tint)}
+@supports (padding-bottom:round(down,75cqh,1px)){
+[data-mode=run] #shading{background:none}
+[data-mode=run] #shading::before,[data-mode=run] #shading::after{
+ content:"";position:absolute;inset:0;padding-bottom:77cqh;
+ background:var(--tint);background-clip:content-box
+}
+/* Snapping the clip origin keeps the last device pixel fully covered on odd heights. */
+[data-mode=run] #shading::after{padding:round(down,75cqh,1px) 0 0}
+}
 #timer{font:900 italic min(6.15cqw,3.2cqh) Arial;letter-spacing:.01em;font-variant-numeric:tabular-nums}
 #left{display:block;color:var(--acid);font-weight:700;font-size:min(3cqw,1.65cqh);letter-spacing:.05em}
 #trackbar,#rpm{background:#ffffff45;height:3px}
@@ -518,6 +543,6 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
     document.getElementById('reload').hidden=false;
   },true);
 </script>
-<script src="./rally.760ea9ec8ca5.js"></script>
+<script src="./rally.c9ac571946e2.js"></script>
 </body>
 </html>

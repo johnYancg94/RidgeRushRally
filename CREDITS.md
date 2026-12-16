@@ -1,14 +1,16 @@
 # Ridge Rush Rally · 制作与素材
 
-赤岩峡谷、杉岚林道和云脊垭口的路线、高程、弯道、路书及场景由本项目设计。林道驾校截取了杉岚林道的铺装段。选图横幅直接在游戏里取景，远山来自自行生成的高程场和光照烘焙。赛段中的土路、柏油、钢桥、路肩和林地使用同一条路线坐标。车身、座舱、车轮和涂装使用几何截面、曲面与绘制的图案构建。游戏没有打包其他赛车游戏的地图、模型、截图、视频或录音。
+赤岩峡谷、杉岚林道和云脊垭口的路线、高程、弯道、路书及场景由本项目设计。林道驾校采用杉岚林道的林间柏油路，起步的 54 米经过拉直处理。选图横幅直接在游戏里取景，远山来自自行生成的高程场和光照烘焙。赛段中的土路、柏油、钢桥、路肩和林地使用同一条路线坐标。车身、座舱、车轮和涂装使用几何截面、曲面与绘制的图案构建。游戏没有打包其他赛车游戏的地图、模型、截图、视频或录音。
 
 ## 赛车与模拟
 
 前三款赛车的年代、功率、扭矩、车重、驱动、挡位和方向盘总转角以本项目选用的赛车图鉴版本为准。车身比例参考了 [Morris Mini Cooper S](https://www.supercars.net/blog/1964-morris-mini-cooper-s-works-rally/)、[Lancia Fulvia](https://automotivemasterpieces.com/cars/AU-17374/technical-specifications) 和 [Polo GTI R5 技术资料](https://mb.cision.com/Public/12769/2656513/b04b4453c2c134cc.pdf#page=8)。
 
-1983 赛季的 Lancia Rally 037 采用中置机械增压直列四缸、后轮驱动。历史与布局参考 [Stellantis Heritage](https://www.heritagehubitaly.com/en-uk/heritage/stories/lancia-rally-037-group-b) 及 [FIA Historic Database B-210](https://historicdb.fia.com/car/lancia-lancia-rally-151-aro-1995)。游戏选用早期 1,995 cm³ 规格，尺寸、车重及动力参考 [1982–83 Rally 037 技术数据](https://www.ultimatecarpage.com/spec/247/Lancia-037-Rally.html)，209 kW 约合 284 PS。车身与赛车条纹用本项目的几何和绘图代码构建。
+1983 赛季的 Lancia Rally 037 采用中置机械增压直列四缸、后轮驱动。历史与布局参考 [Stellantis Heritage](https://www.heritagehubitaly.com/en-uk/heritage/stories/lancia-rally-037-group-b) 及 [FIA Historic Database B-210](https://historicdb.fia.com/car/lancia-lancia-rally-151-aro-1995)。游戏选用早期 1,995 cm³ 规格，尺寸、车重及动力参考 [1982–83 Rally 037 技术数据](https://www.ultimatecarpage.com/spec/247/Lancia-037-Rally.html)，209 kW 约合 284 PS。车身与赛车条纹用本项目的几何和绘图代码构建。前脸、车尾和后舱细节参考了 [1983 厂车正面](https://commons.wikimedia.org/wiki/File:LANCIA_037_RALLY_Works_Car_%281983%29.jpg)、[Martini 涂装车尾](https://commons.wikimedia.org/wiki/File:Lancia_037_Martini_rear.jpg) 和 [Evo 2 后侧实车照片](https://commons.wikimedia.org/wiki/File:1983_Lancia_037_Evo2,_rear_left_%28Greenwich_2019%29.jpg)。这辆车的外观融合了不同参赛规格的特征，保留早期动力设定。游戏包中没有这些照片。
 
 车型随赛季、改装和赛事规格而异。图鉴未展示的车尾、内饰和底盘结构按外观特征补建。轮胎系数、传动比、悬挂参数、加速、极速和中间转速的扭矩来自游戏模型。品牌、车名和涂装中的标志归各自权利人所有，本项目没有宣称获得车厂或赛事官方授权。
+
+车身表面的环境遮蔽由本项目车身网格离线计算。峡谷的远处路面投影用游戏内的岩壁、石拱、地形和计时门沿太阳方向烘焙，与近处实时阴影平滑衔接。
 
 ## 林地与路面
 

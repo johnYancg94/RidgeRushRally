@@ -1,17 +1,17 @@
 # Ridge Rush Rally · 山脊拉力赛
 
-[单手模式试玩](https://johnyancg94.github.io/RidgeRushRally/?v=0.6.0&mode=single&stage=canyon&car=rally037)　·　[打开游戏](https://johnyancg94.github.io/RidgeRushRally/?v=0.6.0)　·　[下载 v0.6.0 网页包与二维码](https://github.com/johnYancg94/RidgeRushRally/releases/tag/v0.6.0)
+[单手模式试玩](https://johnyancg94.github.io/RidgeRushRally/?v=0.6.1&mode=single&stage=canyon&car=rally037)　·　[打开游戏](https://johnyancg94.github.io/RidgeRushRally/?v=0.6.1)　·　[下载 v0.6.1 网页包与二维码](https://github.com/johnYancg94/RidgeRushRally/releases/tag/v0.6.1)
 
-点车库上方的 **选赛段**，按难度选择路线。第一次玩可以先用 [单手模式上林道驾校](https://johnyancg94.github.io/RidgeRushRally/?v=0.6.0&mode=single&stage=academy)。过桥后练习一对左右弯和一个发卡弯，提示会根据转向、车速和制动情况更新。完成训练后可直接前往第一条计时赛段。
+点车库上方的 **选赛段**，按难度选择路线。第一次玩可以先用 [单手模式上林道驾校](https://johnyancg94.github.io/RidgeRushRally/?v=0.6.1&mode=single&stage=academy)。从林间直道起步，跟随路书依次通过左四、右三和左四长弯。提示会根据转向、车速和制动情况更新。完成训练后可直接前往第一条计时赛段。
 
 | 赛段 | 难度 | 长度 | 弯道 | 净高差 | 主要路况 |
 | --- | --- | ---: | ---: | ---: | --- |
-| [林道驾校](https://johnyancg94.github.io/RidgeRushRally/?v=0.6.0&stage=academy) | 新手 | 416 米 | 3 | 降 7 米 | 杉岚林道 1,112–1,528 米的铺装路面，练习时限制加速 |
-| [SS 01 赤岩峡谷](https://johnyancg94.github.io/RidgeRushRally/?v=0.6.0&stage=canyon) | 简单 | 2.23 公里 | 15 | 降 54 米 | 开阔快弯、天然石拱和 6 段浮沙 |
-| [SS 02 杉岚林道](https://johnyancg94.github.io/RidgeRushRally/?v=0.6.0&stage=alder) | 进阶 | 3.70 公里 | 31 | 降 117 米 | 64% 碎石、36% 柏油，两次路面转换 |
-| [SS 03 云脊垭口](https://johnyancg94.github.io/RidgeRushRally/?v=0.6.0&stage=cloud) | 困难 | 4.69 公里 | 43 | 升 283 米 | 7 个发卡弯、两座防雪廊和 8 段湿柏油 |
+| [林道驾校](https://johnyancg94.github.io/RidgeRushRally/?v=0.6.1&stage=academy) | 新手 | 384 米 | 3 | 降 28 米 | 杉岚林道 2,052–2,436 米的林间柏油路，起步段拉直，练习时限制加速 |
+| [SS 01 赤岩峡谷](https://johnyancg94.github.io/RidgeRushRally/?v=0.6.1&stage=canyon) | 简单 | 2.23 公里 | 15 | 降 54 米 | 开阔快弯、天然石拱和 6 段浮沙 |
+| [SS 02 杉岚林道](https://johnyancg94.github.io/RidgeRushRally/?v=0.6.1&stage=alder) | 进阶 | 3.70 公里 | 31 | 降 117 米 | 64% 碎石、36% 柏油，两次路面转换 |
+| [SS 03 云脊垭口](https://johnyancg94.github.io/RidgeRushRally/?v=0.6.1&stage=cloud) | 困难 | 4.69 公里 | 43 | 升 283 米 | 7 个发卡弯、两座防雪廊和 8 段湿柏油 |
 
-峡谷的砂砾会堆在弯外和沟底。透过硬土、松散碎石和压实痕迹，可以看见浅色浮沙横穿路面。垭口遇到反光的湿柏油也要提前减速。左上方的路线预览会用浅黄和蓝色标出前方的浮沙和湿路。抓地力在路面交界处逐渐变化。
+峡谷石拱与岩壁的投影沿道路预先计算，远处就能看见阴影边界，靠近时和实时投影衔接。砂砾会堆在弯外和沟底。透过硬土、松散碎石和压实痕迹，可以看见浅色浮沙横穿路面。垭口遇到反光的湿柏油也要提前减速。左上方的路线预览会用浅黄和蓝色标出前方的浮沙和湿路。抓地力在路面交界处逐渐变化。
 
 ## 手机开跑
 
@@ -56,9 +56,15 @@
 | 2018 Volkswagen Polo GTI R5 | 四驱 · 5 挡序列式 | 272 PS | 400 Nm | 1,230 kg |
 | 1983 Lancia Rally 037 | 中置后驱 · 5 挡手动 | 284 PS | 299 Nm | 960 kg |
 
-037 的机械增压发动机通过后轮输出动力。浮沙上出弯时先收小转向角，再让后轮恢复抓地。前驱车更容易在入弯速度过高时推头，Polo 的四驱能更早把动力传到地面。
+037 的机械增压发动机通过后轮输出动力。入弯收油时前轮负荷增加，补油过早会让后轮先滑起来。换向时，车轮、悬挂和车身会依次作出反应。浮沙上出弯时先收小转向角，再让后轮恢复抓地。前驱车更容易在入弯速度过高时推头，Polo 的四驱能更早把动力传到地面。
 
 车身参考外形尺寸建模，悬挂根据四个车轮的接地点起伏，动力、制动和抓地随路面、坡度与载荷变化。钢桥和柏油弯道的护栏按车宽、车长和车身角度计算接触。轻擦损失较小。速度越快、撞得越正，掉速越明显，轮胎需要一点时间恢复抓地。持续顶着护栏会被摩擦拖慢。碰撞的损失直接反映在行驶时间里。触屏转向和换挡做了简化。曲线、极速和加速时间为游戏模拟值，未用实车遥测标定。没有完整车损、翻车和倒车系统。
+
+## 在手机上看帧率
+
+用[性能显示入口](https://johnyancg94.github.io/RidgeRushRally/?v=0.6.1&mode=single&stage=canyon&car=rally037&stats=1)上赛道。起跑后，左侧地图下方显示最近约四秒的平均帧率、P95 帧间隔、超过 24 毫秒的帧数和实际绘制分辨率。P95 为 16.7 毫秒表示 95% 的帧间隔不超过 16.7 毫秒。统计使用提交绘制时的浏览器动画回调时间戳，排除暂停、倒计时和因积压而跳过的绘制请求。它反映游戏提交画面的频率，屏幕最终显示的帧率还取决于浏览器合成和刷新。暂停和完赛时可以在面板上查看整段平均帧率、P95、最长帧间隔、长帧数量及最低绘制分辨率。统计只保留在本次驾驶中，重新挑战时清零。正常游戏入口默认隐藏。
+
+支持后台绘制的浏览器会把 3D 渲染放在单独的线程上，让触控和物理更新保持响应。如果绘制线程中断，比赛会自动暂停，画面恢复后可继续驾驶。比赛跟随浏览器的刷新节奏。持续高负荷下仍会使用原有的自适应分辨率。设备温度、省电模式、浏览器和屏幕刷新设置都可能影响实际表现。
 
 ## 运行环境
 
