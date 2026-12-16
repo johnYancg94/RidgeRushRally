@@ -19,6 +19,6 @@
 
 ## 声音与渲染
 
-领航词依据赛段编写，普通话男声使用 [Qwen3-TTS CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) 的预设音色在本地合成，经过分句、均衡、动态处理和压缩。游戏只包含处理后的语音。发动机、换挡、轮胎和砂石音效由 Web Audio 实时合成。
+领航词依据赛段编写，普通话男声使用 [Qwen3-TTS CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) 的同一预设音色在本地合成。报弯沿用起跑倒数的合成声音，连续录制多条指令后按赛道位置分句，统一做均衡、动态处理和压缩。游戏只包含处理后的语音。发动机、换挡、轮胎和砂石音效由 Web Audio 实时合成。
 
 WebGL 渲染使用 Three.js r160，随附 MIT 许可和版权声明。

@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Ridge Rush">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<meta name="version" content="0.5.0">
+<meta name="version" content="0.5.1">
 <style>
 /* Portrait rally dashboard. All controls are scaled against the play surface. */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:none}
@@ -141,39 +141,42 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
 .panel button{margin-top:1.7cqh}
 .panel .secondary,#home{width:100%;color:white;background:#ffffff0d;border:1px solid var(--edge);height:6cqh;font:700 min(4cqw,2.2cqh) var(--type);clip-path:none}
 #loading{background:#10171c;flex-direction:column;gap:14px;padding:9cqw;line-height:1.6}
-#pad{position:absolute;inset:auto 2.8cqw max(4.8cqh,calc(var(--foot) + 1.2cqh)) 4cqw;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none;--pedal:#ffcf57}
-#rail,#brake{position:relative;pointer-events:auto;display:flex;align-items:center;background:linear-gradient(110deg,#121c24ce,#091219bd);border:1px solid #e5f5ff8c;box-shadow:0 2px 9px #03061033;border-radius:3.5cqw;color:white}
-#rail{width:59cqw;height:min(19.5cqw,9.2cqh);cursor:ew-resize;justify-content:space-between}
+/* Visual rails sit inside the original thumb hit areas. */
+#pad{position:absolute;inset:auto 2.8cqw max(4.8cqh,calc(var(--foot) + 1.2cqh)) 4cqw;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none;--ivory:#f7f5eb;--pedal:#ffe4ae;--glass:linear-gradient(125deg,#10171d82,#070e14a6);--fine:inset 0 0 0 1px #ffffff36,0 2px 6px #0002}
+#rail,#brake{position:relative;pointer-events:auto;display:flex;align-items:center;justify-content:space-between;color:var(--ivory);border:1px solid transparent;isolation:isolate}
 #rail:before,#brake:before{content:"";position:absolute;inset:-2.5cqw}
-#rail span{position:relative;display:grid;place-items:center;width:20%;height:100%;border-right:1px solid #ffffff35;border-radius:3.5cqw 0 0 3.5cqw}
-#rail span:last-child{border:0;border-left:1px solid #ffffff35;border-radius:0 3.5cqw 3.5cqw 0}
-#rail span.active{color:var(--acid);background:#c6ff221a}
-#rail svg{width:76%;height:70%}
-#rail i,#brakeTrack i{position:absolute;background:#dceaff66;border-radius:4px}
-#rail i{height:clamp(2px,.8cqw,5px);left:23%;width:54%}
-#rail i:before{content:"";position:absolute;width:2px;height:4cqw;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff}
-#rail b,#brakeTrack b{position:absolute;background:var(--acid);border-radius:1.7cqw;box-shadow:0 1px 8px #060b1099;pointer-events:none}
-#rail b{width:19%;height:62%;left:50%;transform:translateX(-50%)}
-#rail b:after,#brakeTrack b:after{content:"";position:absolute;inset:25% 33%;background:repeating-linear-gradient(90deg,#0d151799 0 14%,transparent 14% 43%)}
-#brake{width:19.5cqw;height:min(47cqw,26.5cqh);flex-direction:column;cursor:ns-resize;--pull:0%}
-#brake strong{font-size:min(3.45cqw,1.95cqh);line-height:1;position:absolute;top:4.5%;white-space:nowrap;font-variant-numeric:tabular-nums}
-#brakeTrack{position:absolute;top:23%;bottom:41.5%;width:71%;display:flex;justify-content:center}
-#handbrake{position:absolute;bottom:3.4%;width:clamp(min(45px,16cqw),14cqw,7.9cqh);aspect-ratio:1;border-radius:50%;border:2px solid #ff9361;color:#ffad79;background:#361c16e6;font:800 min(3.4cqw,1.96cqh) var(--type);box-shadow:0 2px 5px #0007,inset 0 0 0 3px #150e10b3;transition:none;opacity:1;-webkit-touch-callout:none}
-#race[data-start=ready] #handbrake,#handbrake[aria-pressed=true]{background:#ff844e;color:#22100c;border-color:#ffd2ab;box-shadow:0 0 0 1.1cqw #ff714039,0 0 4cqw #ff640e55,inset 0 0 0 2px #d75324}
-#race[data-start=green] #handbrake{background:var(--acid);border-color:white;color:#152003;box-shadow:0 0 0 1cqw #c8ff393a,0 0 4cqw #c8ff395e}
-#race[data-start] #rail{opacity:.65}
-#race[data-start=green] #pad{--pedal:var(--acid)}
-#race[data-start=green] #pad #brake{background:#172018df}
-#brakeTrack i{width:clamp(3px,1cqw,6px);height:100%;background:linear-gradient(var(--pedal) var(--pull),#dceaff55 var(--pull))}
-#brakeTrack b{top:var(--pull);width:100%;height:36%;transform:translateY(-50%);background:var(--pedal)}
-#brakeTrack b:after{inset:26% 28%;background:repeating-linear-gradient(#0d151799 0 14%,transparent 14% 43%)}
-#brakeTrack svg{width:48%;height:30%;position:absolute;top:53%;filter:drop-shadow(0 1px 2px #061017)}
+#rail:after,#brake:after{content:"";position:absolute;z-index:-1;pointer-events:none;background:var(--glass);border-radius:20cqw;box-shadow:var(--fine)}
+#rail{width:59cqw;height:min(19.5cqw,9.2cqh);cursor:ew-resize}
+#rail:after{inset:14% 0}
+#rail span{display:grid;place-items:center;width:20%;height:100%;position:relative}
+#rail svg{width:49%;height:48%;opacity:.87}
+#rail span.active svg{color:#fff;opacity:1;transform:scale(1.16)}
+#rail i,#brakeTrack i{position:absolute;background:#f1f5fa68;border-radius:4px;pointer-events:none}
+#rail i{height:2px;left:19%;width:62%}
+#rail i:before{content:"";position:absolute;width:2px;height:2.7cqw;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff9}
+#rail b,#brakeTrack b{position:absolute;background:var(--ivory);box-shadow:0 1px 4px #070b1190;pointer-events:none;border-radius:2cqw}
+#rail b{width:10%;height:41%;left:50%;transform:translateX(-50%)}
+#rail b:after{content:"";position:absolute;inset:25% calc(50% - 1px);background:#131b2059;border-radius:1px}
+#brake{width:19.5cqw;height:min(47cqw,26.5cqh);flex-direction:column;cursor:ns-resize;--pull:0%;--dial:clamp(min(45px,16cqw),14cqw,7.9cqh)}
 #brake:before{left:-4cqw;top:-3cqw}
-#pad.sliding #brake strong{font-size:min(3.04cqw,1.75cqh)}
-#brake.active{border-color:var(--pedal);color:var(--pedal);background:#241b11db}
+#brake:after{inset:1% auto calc(3.4% + var(--dial) + 1.7cqw);width:calc(var(--dial) - 2cqw)}
+#brake strong{font:600 min(3.04cqw,1.7cqh)/1 var(--type);letter-spacing:.06em;position:absolute;top:7%;white-space:nowrap;text-shadow:0 1px 3px #0009}
+#brakeTrack{position:absolute;top:23%;bottom:41.5%;width:71%;display:flex;justify-content:center}
+#brakeTrack i{width:2px;height:100%;background:linear-gradient(var(--pedal) var(--pull),#edf4fa70 var(--pull))}
+#brakeTrack b{top:var(--pull);width:52%;height:14%;transform:translateY(-50%)}
+#brakeTrack svg{width:33%;height:42%;position:absolute;top:48%;filter:drop-shadow(0 1px 2px #030910)}
+#brake.active #brakeTrack b{background:var(--pedal)}
 #brake.active svg{visibility:hidden}
-#pad.sliding{--pedal:#ff8858}
-#pad.sliding #brake{background:#481e15e0}
+#brake.active strong{color:var(--pedal)}
+#handbrake{position:absolute;bottom:3.4%;width:var(--dial);aspect-ratio:1;border-radius:50%;border:1.5px solid #fff9;color:var(--ivory);background:#12181db5;font:700 min(3.3cqw,1.85cqh) var(--type);box-shadow:0 2px 6px #0004;transition:none;opacity:1;-webkit-touch-callout:none}
+#pad.sliding{--pedal:#ffa779}
+#pad.sliding #brake strong{visibility:hidden}
+#pad.sliding #brakeTrack svg{visibility:visible;top:-54%;transform:rotate(180deg);color:var(--pedal)}
+#handbrake[aria-pressed=true],#race[data-start=ready] #handbrake{color:#30160a;background:#ffa473;border-color:#ffdac3;box-shadow:0 0 0 1cqw #ff844333,0 2px 7px #0004}
+#race[data-start=green] #handbrake{background:var(--acid);border-color:white;color:#152003;box-shadow:0 0 0 1cqw #c8ff393a}
+#race[data-start] #rail{opacity:.62}
+#race[data-start] #brakeTrack,#race[data-start] #brake strong,#race[data-start] #brake:after{opacity:0}
+#race[data-start=ready] #brakeTrack,#race[data-start=ready] #brake strong,#race[data-start=ready] #brake:after{opacity:.46}
 #screen #advice.apex{color:var(--acid);background:#0c191be0}
 
 /* Match the 224 × 244 route canvas and its single line of text. */
@@ -282,15 +285,15 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
     </div>
     <div id="pad">
       <div id="rail" role="group" aria-label="左右滑动转向">
-        <span data-side="-1"><svg viewBox="0 0 30 30"><path d="M21 4 10 15l11 11" stroke="currentColor" fill="none" stroke-width="4"/></svg></span>
+        <span data-side="-1"><svg viewBox="0 0 30 30"><path d="M20 5 10 15l10 10" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <i></i><b></b>
-        <span data-side="1"><svg viewBox="0 0 30 30"><path d="m9 4 11 11L9 26" stroke="currentColor" fill="none" stroke-width="4"/></svg></span>
+        <span data-side="1"><svg viewBox="0 0 30 30"><path d="m10 5 10 10-10 10" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </div>
       <div id="brake" role="group" aria-label="下滑刹车，滑入底部圆钮拉手刹">
         <strong>刹车</strong>
         <div id="brakeTrack">
           <i></i>
-          <svg viewBox="0 0 32 28"><path d="m5 4 11 9 11-9M5 15l11 9 11-9" stroke="currentColor" fill="none" stroke-width="3.5"/></svg>
+          <svg viewBox="0 0 32 28"><path d="M6 10l10 9 10-9" stroke="currentColor" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <b></b>
         </div>
         <button id="handbrake" type="button" aria-pressed="false">手刹</button>
@@ -304,7 +307,7 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
         <div><b>手刹起步</b><p>按住右下圆钮，等领航员倒数五秒。绿灯松手，全油起跑。提前超过 0.25 秒松手会罚时 5 秒。</p></div>
         <div><b>左手转向</b><p>在横条上左右滑动，松手回正。速度越快，转向幅度越要小。</p></div>
         <div><b>右手刹车</b><p>下滑越远，刹车越重。松开恢复自动油门，入弯前记得自己减速。</p></div>
-        <div><b>手刹漂移</b><p>刹车时再快速下滑也能短拉手刹。滑到底或按住圆钮可持续漂移，上推缓松，抬手立即释放。</p></div>
+        <div><b>手刹漂移</b><p>入弯带方向，按住手刹或滑到底保持甩尾。上推缓松，抬手即放。刹车中也能快速下滑短拉手刹。</p></div>
         <div><b>路书</b><p>数字 1 最急，6 最缓。看准内侧绿桩再切弯。右上圆点显示加速、刹车和转弯时的惯性方向。</p></div>
       </div>
       <div id="specPanel">
@@ -343,6 +346,6 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
     document.getElementById('reload').hidden=false;
   },true);
 </script>
-<script src="./rally.c92fdfa09098.js"></script>
+<script src="./rally.dfcc7ffac9f7.js"></script>
 </body>
 </html>
