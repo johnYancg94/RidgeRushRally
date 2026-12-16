@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Ridge Rush">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<meta name="version" content="0.5.2">
+<meta name="version" content="0.5.3">
 <style>
 /* Portrait rally dashboard. All controls are scaled against the play surface. */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:none}
@@ -202,31 +202,20 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
 #race[data-start] #rail{opacity:.62}
 #race[data-start] #brakeTrack,#race[data-start] #brake strong,#race[data-start] #brake:after{opacity:0}
 #race[data-start=ready] #brakeTrack,#race[data-start=ready] #brake strong,#race[data-start=ready] #brake:after{opacity:.46}
-/* The parking position leaves a full downward stroke above the home bar.
-   Once held, the pointer remains captured even outside this area. */
-#stickZone{--size:clamp(124px,min(43.6cqw,20.3cqh),236px);--rest:max(16.55cqh,calc(var(--foot) + var(--size)*.586));--floor:calc(var(--foot) + var(--size)*.21);--stop:#ffe1ad;--cap:#f6f3e9;position:absolute;left:9.5cqw;right:9.5cqw;bottom:var(--floor);height:calc(var(--rest) + var(--size)*.59 - var(--floor));cursor:grab;-webkit-touch-callout:none}
+/* A narrow steering rail with a larger, invisible touch surface. */
+#stickZone{--size:min(72cqw,32cqh,346px);--rest:max(15.6cqh,calc(var(--foot) + var(--size)*.17));--cap:#f6f3e9;position:absolute;left:5cqw;right:5cqw;bottom:var(--foot);height:calc(var(--rest) + 10cqh - var(--foot));cursor:grab;-webkit-touch-callout:none}
 #stickZone:active{cursor:grabbing}
-#stick{position:absolute;width:var(--size);height:var(--size);left:50%;bottom:calc(var(--rest) - var(--floor));transform:translate(-50%,50%);transition:transform .17s ease-out;pointer-events:none;isolation:isolate}
-#gate{display:block;width:100%;height:100%;color:#faf8ed;filter:drop-shadow(0 2px 4px #0004);-webkit-mask-image:linear-gradient(transparent,#0002 8%,#000 27%);mask-image:linear-gradient(transparent,#0002 8%,#000 27%)}
-#pullArc{visibility:hidden;stroke-dasharray:0 100}
-#stickZone.braking #pullArc{visibility:visible}
-#stickBall{display:grid;place-items:center;position:absolute;left:50%;top:50%;width:33%;height:33%;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 36% 22%,#fff6,transparent 65%),var(--cap);border:1px solid #ffffffc7;color:#172025;box-shadow:0 2px 7px #0006,0 0 0 3px #10181d57,0 0 0 4px #fff6,inset 0 -3px 6px #0002;transition:transform .194s cubic-bezier(.2,1.44,.36,1);pointer-events:none}
-#stickBall:after{content:"";width:29%;height:29%;border-radius:50%;border:2px solid #0b131a4d;background:#ffffff47;box-shadow:inset 0 1px 3px #0001}
-#stickBall span{display:none;font-size:clamp(12px,min(3.6cqw,1.85cqh),20px);font-weight:800;letter-spacing:.03em}
-#stickZone.grabbed #stick,#stickZone.grabbed #stickBall{transition:none}
-#stickZone.braking{--cap:#ffe1ad}
-#stickZone.sliding{--cap:#ff885b;--stop:#ff885b}
-#stickZone.sliding #stickBall{box-shadow:0 0 0 4px #641f0a67,0 0 0 5px #ffb498,0 0 18px #ff6b3877,inset 0 -3px 6px #0002}
-#stickZone.sliding #gate{color:#ffa07b}
-#race[data-start] #stickZone{--cap:#ffa777;pointer-events:none}
-#race[data-start] #gate{opacity:.61}
-#race[data-start] #stickBall{pointer-events:auto;cursor:pointer;width:max(48px,37%);height:max(48px,37%)}
-#race[data-start] #stickBall:before{content:"";position:absolute;inset:-22%;border-radius:50%}
-#race[data-start] #stickBall:after{display:none}
-#race[data-start] #stickBall span{display:block}
+#stick{position:absolute;left:50%;bottom:calc(var(--rest) - var(--foot));width:var(--size);aspect-ratio:260/62;transform:translate(-50%,50%);transition:transform .18s ease-out;pointer-events:none;background:linear-gradient(180deg,#141e2587,#071016aa);border-radius:999px;box-shadow:inset 0 0 0 1px #eef6fa4d,0 2px 6px #03070c24}
+#gate{display:block;width:100%;height:100%;color:#faf8ed;filter:drop-shadow(0 1px 2px #0006)}
+#stickBall{position:absolute;display:grid;place-items:center;left:50%;top:50%;width:18.9%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:linear-gradient(155deg,#fff5,transparent 64%),var(--cap);border:1px solid #ffffffb0;box-shadow:0 3px 6px #0005,0 0 0 3px #0a1218a3,0 0 0 4px #fff5,inset 0 -3px 6px #0002;transition:transform .21s cubic-bezier(.19,1.29,.36,1),background-color .13s}
+#stickBall:after{content:"";width:29%;height:29%;border-radius:50%;border:2px solid #0b131a4d;box-shadow:inset 0 1px 3px #0001}
+#stickZone.grabbed #stick,#stickZone.grabbed #stickBall{transition-property:background-color}
+#stickZone.braking{--cap:#ffcf76}
+#stickZone.sliding{--cap:#ff9166}
+#race[data-start=count] #stick,#race[data-start=red] #stick{opacity:.74}
 #race[data-start=green] #stickZone{--cap:var(--acid)}
-#race[data-start] #stickZone.grabbed #stickBall{transition:transform .145s ease-out;box-shadow:0 0 0 4px #151e24b0,0 0 0 6px var(--cap),0 1px 8px #0006}
-@media(prefers-reduced-motion:reduce){#stick,#stickBall,#race[data-start] #stickZone.grabbed #stickBall{transition:none}}
+@media(prefers-reduced-motion:reduce){#stick,#stickBall{transition:none}}
+
 #screen #advice.apex{color:var(--acid);background:#0c191be0}
 
 /* Match the 224 × 244 route canvas and its single line of text. */
@@ -325,8 +314,8 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
       </button>
       <div id="launchPanel">
         <div id="modes" class="control-switch" role="group" aria-label="操控模式">
-          <button data-control-option="single" aria-label="单手摇杆" aria-pressed="false">
-            <svg viewBox="0 0 32 22" aria-hidden="true"><circle cx="16" cy="11" r="8.8" fill="none" stroke="currentColor" stroke-width="1.65"/><circle cx="16" cy="11" r="4.2"/><path d="m4.5 7-3 4 3 4m23-8 3 4-3 4" fill="none" stroke="currentColor" stroke-width="1.65"/></svg>单手
+          <button data-control-option="single" aria-label="单手转向" aria-pressed="false">
+            <svg viewBox="0 0 32 22" aria-hidden="true"><circle cx="16" cy="11" r="5.1"/><path d="M3 11h26M7 6l-5 5 5 5m18-10 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.65"/></svg>单手
           </button>
           <button data-control-option="dual" aria-label="双手滑杆" aria-pressed="true">
             <svg viewBox="0 0 32 22" aria-hidden="true"><path d="M1 12h18M26 2v12" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="7" y="7" width="6" height="10" rx="2"/><rect x="21" y="4" width="10" height="4" rx="1.5"/><circle cx="26" cy="17.5" r="3.1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>双手
@@ -372,24 +361,16 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
         <b></b><i></i>
       </div>
     </div>
-    <div id="stickZone" role="group" aria-label="单手摇杆，左右转向，下拉刹车，带刹快速转向漂移" hidden>
-      <div id="stick">
-        <svg id="gate" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-          <circle cx="100" cy="100" r="96" fill="url(#glass)" stroke="#fff" stroke-opacity=".29" stroke-width="1.2"/>
-          <defs>
-            <radialGradient id="glass"><stop stop-color="#081116" stop-opacity=".54"/><stop offset=".8" stop-color="#071016" stop-opacity=".27"/><stop offset="1" stop-color="#071016" stop-opacity=".42"/></radialGradient>
-          </defs>
-          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M42 100H158M100 100V158" stroke="#fff" stroke-opacity=".38" stroke-width="1.7"/>
-            <path d="m29 91-9 9 9 9m142-18 9 9-9 9" stroke="currentColor" stroke-width="3.3"/>
-            <path d="m91 171 9 9 9-9" stroke="var(--stop)" stroke-width="3.3"/>
-            <path d="M43 75a62 62 0 0 1 114 0" stroke="#fff" stroke-opacity=".27" stroke-width="1.2" stroke-dasharray="1.2 6.1"/>
-            <path d="M37 164a90 90 0 0 1-20-29m146 29a90 90 0 0 0 20-29" stroke="#fff" stroke-opacity=".34" stroke-width="3"/>
-            <path id="pullArc" d="M17 135a90 90 0 0 0 20 29m146-29a90 90 0 0 1-20 29" pathLength="200" stroke="var(--stop)" stroke-width="4"/>
-            <circle cx="100" cy="100" r="21" stroke="#fff" stroke-opacity=".34"/>
+    <div id="stickZone" role="group" aria-label="单手转向，左右滑动，自动起跑和控速" hidden>
+      <div id="stick" aria-hidden="true">
+        <svg id="gate" viewBox="0 0 260 62">
+          <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M54 31h152" stroke-width="1.6" opacity=".39"/>
+            <path d="M56 25v12m37-9v6m37-11v16m37-11v6m37-9v12" stroke-width="1.4" opacity=".67"/>
+            <path d="m25 23-8 8 8 8m210-16 8 8-8 8" stroke-width="3"/>
           </g>
         </svg>
-        <div id="stickBall"><span>手刹</span></div>
+        <div id="stickBall"></div>
       </div>
     </div>
     <div id="pad">
@@ -414,13 +395,13 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
       <div class="rowHeading"><h3 id="infoHeading"></h3><button id="closeInfo" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
       <div id="howTo">
         <section class="line-option">
-          <button id="lineSwitch" role="switch" aria-checked="true" aria-describedby="lineHints">最佳走线<span aria-hidden="true"></span></button>
+          <button id="lineSwitch" role="switch" aria-checked="false" aria-describedby="lineHints">最佳走线<span aria-hidden="true"></span></button>
           <div id="lineHints"><span>保持车速</span><span>准备减速</span><span>刹车</span></div>
         </section>
         <h4>驾驶说明</h4>
-        <div class="one"><b>单手起跑</b><p>按住圆球拉手刹，等五秒倒数。绿灯松手，圆球回弹，高转速起跑。提前超过 0.25 秒松手会罚时 5 秒。</p></div>
-        <div class="one"><b>转向与刹车</b><p>在屏幕下方落指，左右滑动转向，下拉越深刹车越重。轻轻斜拉可以边刹边转，松手回正并自动加油。</p></div>
-        <div class="one"><b>手刹漂移</b><p>先下拉刹车，再快速向弯内横拨。圆球变橙后保持斜拉，出弯时上推松刹或反打回正。</p></div>
+        <div class="one"><b>自动起跑</b><p>点「开始比赛」后自动拉手刹。倒数五秒，绿灯亮起时全油门弹射起步。</p></div>
+        <div class="one"><b>左右转向</b><p>在屏幕下方左右滑动，松手回正。系统按弯道和路面自动加减速，刹车时右上方亮黄灯。</p></div>
+        <div class="one"><b>重心漂移</b><p>入弯前轻拨向外，再快速大幅打向弯内，借重心转移甩尾。减小转向或轻轻反打，车尾就会收回来。</p></div>
         <div class="two"><b>手刹起步</b><p>按住右下圆钮，等领航员倒数五秒。绿灯松手，全油起跑。提前超过 0.25 秒松手会罚时 5 秒。</p></div>
         <div class="two"><b>左手转向</b><p>在横条上左右滑动，松手回正。速度越快，转向幅度越要小。</p></div>
         <div class="two"><b>右手刹车</b><p>下滑越远，刹车越重。松开恢复自动油门，入弯前记得自己减速。</p></div>
@@ -464,6 +445,6 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
     document.getElementById('reload').hidden=false;
   },true);
 </script>
-<script src="./rally.16eacbb0b4ca.js"></script>
+<script src="./rally.c07637d0a7c8.js"></script>
 </body>
 </html>
