@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Ridge Rush">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<meta name="version" content="0.5.1">
+<meta name="version" content="0.5.2">
 <style>
 /* Portrait rally dashboard. All controls are scaled against the play surface. */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:none}
@@ -71,7 +71,18 @@ h2{font-size:min(7.26cqw,3.89cqh);font-style:italic;font-weight:1000;white-space
 #ratings b{display:inline-block;font:900 italic min(5.47cqw,3cqh)/1.1 Arial;letter-spacing:-.048em}
 #ratings sub{font:700 min(2.56cqw,1.5cqh) Arial;vertical-align:baseline;color:#bfc6ca}
 #ratings svg{width:4.6cqw;color:#b9c2c7;justify-self:end}
-#record{display:block;color:white;font:800 italic min(4.45cqw,2.46cqh) Arial;letter-spacing:.024em;margin-top:.51cqh}
+.car-line{display:flex;justify-content:space-between;align-items:baseline;gap:1cqw}
+#bestBox{white-space:nowrap;font-size:min(2.79cqw,1.5cqh)}
+#record{color:#f2f4f3;font:800 italic min(3.34cqw,1.86cqh) Arial;font-variant-numeric:tabular-nums;margin-left:.55em}
+.control-switch{display:flex;gap:2px;white-space:nowrap;border-radius:5px;align-items:stretch;background:#090f14bd;border:1px solid #dae6ee3d;overflow:hidden}
+#launchPanel .control-switch{width:34.5%;height:max(44px,min(7.25cqh,15.4cqw))}
+.control-switch [data-control-option]{flex:1;flex-direction:column;gap:.22em;font-size:clamp(11px,min(3.2cqw,1.76cqh),17px);color:#bfcacc;letter-spacing:.035em;line-height:1.25;outline-offset:-3px;position:relative}
+.control-switch svg{width:2.4em;height:1.56em;max-height:3.1cqh}
+.control-switch [aria-pressed=true]{color:#fff;background:linear-gradient(180deg,#ffffff12,#ffffff22);box-shadow:inset 0 -3px var(--orange)}
+.control-switch [aria-pressed=true] svg{color:#ff8461}
+#pauseModes{margin-bottom:.48cqh;gap:3px}
+#pauseModes button{flex-direction:row;height:max(44px,min(13cqw,6.8cqh));margin:0;gap:.72em;font-size:min(3.7cqw,2.05cqh)}
+[data-control=single] #howTo .two,[data-control=dual] #howTo .one{display:none}
 .primary{width:100%;background:var(--orange);color:white;height:min(7.68cqh,16cqw);font:900 min(4.59cqw,2.54cqh) var(--type);letter-spacing:.092em;gap:1.32em;clip-path:polygon(3.5% 0,100% 0,96.5% 100%,0 100%);text-shadow:0 1px 3px #6e1d1440}
 .primary svg{width:1.58em}
 #start{width:62%}
@@ -124,16 +135,30 @@ dd{text-align:right;font-weight:650;color:white}
 #screen #advice.early,#penaltyResult{color:#ff9867;font-weight:800}
 #screen #advice.early{background:#291611ed}
 #penaltyResult{margin:.5em 0 1em}
-#instruments{right:2.5cqw;pointer-events:none;justify-content:space-between;align-items:center;text-shadow:0 1px 3px #000b}
-#gMeter{width:74%;height:auto;flex:1;min-height:0;color:#e1e9efcf;filter:drop-shadow(0 1px 2px #02070ab3)}
+#instruments{right:2.5cqw;pointer-events:none;align-items:center;text-shadow:0 1px 3px #000b;--tone:var(--acid)}
+#instruments.hot{--tone:#ff9461}
+#gMeter{display:block;width:66%;height:0;flex:1;min-height:0;color:#e1e9efcf;filter:drop-shadow(0 1px 2px #02070ab3)}
 #gDot{fill:var(--acid)}
-#speedometer{width:88%;margin-top:.55cqh;transform:skewX(-8deg)}
-#speedometer>div:first-child{display:flex;align-items:center;justify-content:center;gap:1cqw}
-#speed{font:1000 min(7.4cqw,4.15cqh)/1 Arial;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
-#speedometer span{font:bold min(2.05cqw,1.16cqh)/1 Arial}
-#speedometer small{font-size:1em}
-#gear{display:block;font:900 2em/.94 Arial;color:var(--acid)}
-#rpm{margin-top:.4cqh;height:min(1cqw,.56cqh);mask:repeating-linear-gradient(90deg,#000 0 6%,transparent 6% 7%)}
+#speedometer{width:87%;font-size:var(--panel-width);margin-top:.023em;flex:none;font-variant-numeric:tabular-nums}
+.drive-row,.rev-row{display:flex;align-items:center;justify-content:space-between}
+.drive-row{height:.473em;padding:0 .021em 0 .012em}
+#gear{font:1000 .542em/.9 Arial;letter-spacing:-.05em;color:var(--tone);transform:skewX(-8deg) scaleX(.88);-webkit-text-stroke:.015em}
+.drive-row span{display:flex;flex-direction:column;align-items:flex-end;transform:skewX(-8deg)}
+#speed{font:900 .255em/1 Arial;letter-spacing:-.04em}
+#speedometer small{font:700 .106em/1.12 Arial;letter-spacing:.046em;color:#eff3f1}
+.drive-row small{margin-top:.15em;letter-spacing:.098em}
+#rpm{height:.058em;margin:.036em 0 .054em;transform:skewX(-13deg);-webkit-mask:repeating-linear-gradient(90deg,#000 0 5.55%,transparent 5.55% 6.667%);mask:repeating-linear-gradient(90deg,#000 0 5.55%,transparent 5.55% 6.667%)}
+#rpm i{background:var(--tone)}
+.rev-row{height:.158em;align-items:baseline;gap:.05em}
+#revs{font:800 italic .173em/1 Arial;letter-spacing:.014em;color:#fff}
+.rev-row small{color:#d7e0e1;letter-spacing:.055em}
+/* A telltale below the tach stays visible above either thumb. */
+#brakeStatus{position:absolute;top:calc(100% + .62cqh);left:-1px;right:-1px;display:flex;gap:.47em;justify-content:center;align-items:center;padding:.31em .2em .45em;background:linear-gradient(115deg,#12191df2,#0b1218dc);border-radius:4px;font-size:calc(var(--panel-width)*.163);color:#ffce68;letter-spacing:.06em;overflow:hidden;box-shadow:inset 0 0 0 1px #fff2}
+#brakeStatus[data-kind=hand]{color:#ff7955}
+#brakeStatus[data-kind=hand] .foot,#brakeStatus[data-kind=foot] .park{display:none}
+#brakeStatus svg{width:1.63em;height:1.44em}
+#brakeStatus i{position:absolute;bottom:0;left:0;right:0;height:max(2px,.3cqh);background:currentColor;transform-origin:left}
+#brakeStatus b{font-weight:800;line-height:1.24}
 #sheet,#loading{z-index:6;display:flex;justify-content:center;align-items:center;background:#0309108c}
 .panel{width:89%;padding:7cqw;background:#0a1015f5;border-top:3px solid var(--acid);box-shadow:0 12px 45px #0005}
 h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
@@ -177,6 +202,31 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
 #race[data-start] #rail{opacity:.62}
 #race[data-start] #brakeTrack,#race[data-start] #brake strong,#race[data-start] #brake:after{opacity:0}
 #race[data-start=ready] #brakeTrack,#race[data-start=ready] #brake strong,#race[data-start=ready] #brake:after{opacity:.46}
+/* The parking position leaves a full downward stroke above the home bar.
+   Once held, the pointer remains captured even outside this area. */
+#stickZone{--size:clamp(124px,min(43.6cqw,20.3cqh),236px);--rest:max(16.55cqh,calc(var(--foot) + var(--size)*.586));--floor:calc(var(--foot) + var(--size)*.21);--stop:#ffe1ad;--cap:#f6f3e9;position:absolute;left:9.5cqw;right:9.5cqw;bottom:var(--floor);height:calc(var(--rest) + var(--size)*.59 - var(--floor));cursor:grab;-webkit-touch-callout:none}
+#stickZone:active{cursor:grabbing}
+#stick{position:absolute;width:var(--size);height:var(--size);left:50%;bottom:calc(var(--rest) - var(--floor));transform:translate(-50%,50%);transition:transform .17s ease-out;pointer-events:none;isolation:isolate}
+#gate{display:block;width:100%;height:100%;color:#faf8ed;filter:drop-shadow(0 2px 4px #0004);-webkit-mask-image:linear-gradient(transparent,#0002 8%,#000 27%);mask-image:linear-gradient(transparent,#0002 8%,#000 27%)}
+#pullArc{visibility:hidden;stroke-dasharray:0 100}
+#stickZone.braking #pullArc{visibility:visible}
+#stickBall{display:grid;place-items:center;position:absolute;left:50%;top:50%;width:33%;height:33%;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 36% 22%,#fff6,transparent 65%),var(--cap);border:1px solid #ffffffc7;color:#172025;box-shadow:0 2px 7px #0006,0 0 0 3px #10181d57,0 0 0 4px #fff6,inset 0 -3px 6px #0002;transition:transform .194s cubic-bezier(.2,1.44,.36,1);pointer-events:none}
+#stickBall:after{content:"";width:29%;height:29%;border-radius:50%;border:2px solid #0b131a4d;background:#ffffff47;box-shadow:inset 0 1px 3px #0001}
+#stickBall span{display:none;font-size:clamp(12px,min(3.6cqw,1.85cqh),20px);font-weight:800;letter-spacing:.03em}
+#stickZone.grabbed #stick,#stickZone.grabbed #stickBall{transition:none}
+#stickZone.braking{--cap:#ffe1ad}
+#stickZone.sliding{--cap:#ff885b;--stop:#ff885b}
+#stickZone.sliding #stickBall{box-shadow:0 0 0 4px #641f0a67,0 0 0 5px #ffb498,0 0 18px #ff6b3877,inset 0 -3px 6px #0002}
+#stickZone.sliding #gate{color:#ffa07b}
+#race[data-start] #stickZone{--cap:#ffa777;pointer-events:none}
+#race[data-start] #gate{opacity:.61}
+#race[data-start] #stickBall{pointer-events:auto;cursor:pointer;width:max(48px,37%);height:max(48px,37%)}
+#race[data-start] #stickBall:before{content:"";position:absolute;inset:-22%;border-radius:50%}
+#race[data-start] #stickBall:after{display:none}
+#race[data-start] #stickBall span{display:block}
+#race[data-start=green] #stickZone{--cap:var(--acid)}
+#race[data-start] #stickZone.grabbed #stickBall{transition:transform .145s ease-out;box-shadow:0 0 0 4px #151e24b0,0 0 0 6px var(--cap),0 1px 8px #0006}
+@media(prefers-reduced-motion:reduce){#stick,#stickBall,#race[data-start] #stickZone.grabbed #stickBall{transition:none}}
 #screen #advice.apex{color:var(--acid);background:#0c191be0}
 
 /* Match the 224 × 244 route canvas and its single line of text. */
@@ -205,17 +255,34 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
 @media(orientation:landscape) and (max-height:520px){:root{--safe:5px;--foot:6px}}
 @media(prefers-reduced-motion:reduce){.loading-line:after{animation:none}}
 
+/* Settings remain accessible from the grid, through the stage pause panel. */
+#pauseSettings{margin:0 0 1.36cqh;width:max(44px,min(11cqw,6cqh));aspect-ratio:1;border:1px solid var(--edge);border-radius:50%;font-size:min(3.7cqw,2.12cqh)}
+#pauseSettings:hover{background:#69747655}
+.line-option{margin-top:1.93cqh;padding:1.2cqh 0 2.25cqh;border-block:1px solid #ffffff26}
+#lineSwitch{width:100%;margin:0;justify-content:space-between;min-height:44px;font-size:min(4.45cqw,2.56cqh);letter-spacing:.035em}
+#lineSwitch span{display:flex;align-items:center;justify-content:flex-start;width:47px;height:26px;border-radius:18px;padding:3px;background:#50585d;transition:background .14s}
+#lineSwitch span:after{content:"";width:20px;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 1px 4px #16191c70;transition:transform .14s}
+#lineSwitch[aria-checked=true] span{background:var(--orange)}
+#lineSwitch[aria-checked=true] span:after{transform:translateX(21px)}
+#lineHints{display:flex;align-items:center;margin-top:.82cqh;gap:5cqw;color:#d4dade;font-size:min(3.27cqw,1.89cqh);font-weight:600}
+#lineHints span{display:flex;align-items:center;gap:1.55cqw;white-space:nowrap}
+#lineHints span:before{content:"";width:.99em;height:.73em;clip-path:polygon(50% 0,100% 53%,100% 100%,50% 51%,0 100%,0 53%);background:#39e4ed}
+#lineHints span:nth-child(2):before{background:#ffca30}
+#lineHints span:nth-child(3):before{background:#ff421f}
+#howTo h4{font-size:min(4.45cqw,2.56cqh);letter-spacing:.035em;margin:2.35cqh 0 .35cqh}
+#howTo h4+div,#howTo h4~.one+.two{margin-top:.16cqh;padding-top:.78cqh;border:0}
+
 </style>
 </head>
 <body>
-<main id="screen" data-mode="menu">
+<main id="screen" data-mode="menu" data-control="dual">
   <canvas id="view" aria-label="拉力赛实景"></canvas>
   <div id="shading"></div>
   <header>
     <div class="brand"><svg viewBox="0 0 42 26"><path d="M0 25 18 1h9L9 25zm14 0L32 1l10 24h-10l-3-9-6 9z"/></svg>RIDGE RUSH <b>RALLY</b></div>
     <div id="timebox"><span id="timer">00:00.00</span><small id="left"></small></div>
     <div class="header-btns">
-      <button id="guide" aria-label="驾驶说明"><svg viewBox="0 0 24 24"><path d="M7.4 8a4.7 4.7 0 0 1 9.2.8c0 3.4-4.6 3.3-4.6 6.3M12 19v.2" fill="none" stroke="currentColor" stroke-width="2.55" stroke-linecap="round"/></svg></button>
+      <button id="guide" aria-label="游戏设置与驾驶说明" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m9.87 2-.6 2.47-1.9 1.11-2.45-.71-2.15 3.72 1.84 1.77v3.28l-1.84 1.77 2.15 3.72 2.45-.71 1.9 1.11.6 2.47h4.26l.6-2.47 1.9-1.11 2.45.71 2.15-3.72-1.84-1.77v-3.28l1.84-1.77-2.15-3.72-2.45.71-1.9-1.11L14.13 2Z"/><circle cx="12" cy="12" r="3.18"/></g></svg></button>
       <button id="sound" aria-label="关闭声音"></button>
       <button id="pause" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
     </div>
@@ -248,7 +315,7 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
           <button class="next" id="nextCar" aria-label="下一辆车"></button>
         </div>
       </div>
-      <div id="feel"></div>
+      <div class="car-line"><div id="feel"></div><div id="bestBox">个人最佳<b id="record"></b></div></div>
       <button id="ratings" aria-label="查看赛车详细参数">
         <span><small>最大功率</small><b id="power"></b> <sub>PS</sub></span>
         <span><small>峰值扭矩</small><b id="torque"></b> <sub>Nm</sub></span>
@@ -257,7 +324,14 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
         <svg viewBox="0 0 24 24"><path d="m8 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.3"/></svg>
       </button>
       <div id="launchPanel">
-        <div id="bestBox">个人最佳<b id="record"></b></div>
+        <div id="modes" class="control-switch" role="group" aria-label="操控模式">
+          <button data-control-option="single" aria-label="单手摇杆" aria-pressed="false">
+            <svg viewBox="0 0 32 22" aria-hidden="true"><circle cx="16" cy="11" r="8.8" fill="none" stroke="currentColor" stroke-width="1.65"/><circle cx="16" cy="11" r="4.2"/><path d="m4.5 7-3 4 3 4m23-8 3 4-3 4" fill="none" stroke="currentColor" stroke-width="1.65"/></svg>单手
+          </button>
+          <button data-control-option="dual" aria-label="双手滑杆" aria-pressed="true">
+            <svg viewBox="0 0 32 22" aria-hidden="true"><path d="M1 12h18M26 2v12" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="7" y="7" width="6" height="10" rx="2"/><rect x="21" y="4" width="10" height="4" rx="1.5"/><circle cx="26" cy="17.5" r="3.1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>双手
+          </button>
+        </div>
         <button class="primary" id="start">开始比赛<svg viewBox="0 0 32 24"><path d="m4 3 8 9-8 9m11-18 8 9-8 9" fill="none" stroke="currentColor" stroke-width="4"/></svg></button>
       </div>
     </section>
@@ -279,8 +353,43 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
         <circle id="gDot" cx="50" cy="50" r="7.5"/>
       </svg>
       <div id="speedometer">
-        <div><b id="speed">000</b><span><strong id="gear">1</strong><small>KM/H</small></span></div>
-        <div id="rpm"><i></i></div>
+        <div class="drive-row">
+          <strong id="gear" aria-label="当前挡位">1</strong>
+          <span><b id="speed">000</b><small>KM/H</small></span>
+        </div>
+        <div id="rpm" aria-hidden="true"><i></i></div>
+        <div class="rev-row"><b id="revs">0000</b><small>RPM</small></div>
+      </div>
+      <div id="brakeStatus" hidden>
+        <svg viewBox="0 0 32 28" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none">
+            <circle cx="16" cy="14" r="10.1"/>
+            <path d="M5.4 4.7a14 14 0 0 0 0 18.6M26.6 4.7a14 14 0 0 1 0 18.6"/>
+            <path class="park" d="M13.5 19.2V9h3.8a3 3 0 0 1 0 6h-3.8"/>
+            <path class="foot" d="M16 8.9v6.3m0 3.65v.15" stroke-width="2.9"/>
+          </g>
+        </svg>
+        <b></b><i></i>
+      </div>
+    </div>
+    <div id="stickZone" role="group" aria-label="单手摇杆，左右转向，下拉刹车，带刹快速转向漂移" hidden>
+      <div id="stick">
+        <svg id="gate" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <circle cx="100" cy="100" r="96" fill="url(#glass)" stroke="#fff" stroke-opacity=".29" stroke-width="1.2"/>
+          <defs>
+            <radialGradient id="glass"><stop stop-color="#081116" stop-opacity=".54"/><stop offset=".8" stop-color="#071016" stop-opacity=".27"/><stop offset="1" stop-color="#071016" stop-opacity=".42"/></radialGradient>
+          </defs>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M42 100H158M100 100V158" stroke="#fff" stroke-opacity=".38" stroke-width="1.7"/>
+            <path d="m29 91-9 9 9 9m142-18 9 9-9 9" stroke="currentColor" stroke-width="3.3"/>
+            <path d="m91 171 9 9 9-9" stroke="var(--stop)" stroke-width="3.3"/>
+            <path d="M43 75a62 62 0 0 1 114 0" stroke="#fff" stroke-opacity=".27" stroke-width="1.2" stroke-dasharray="1.2 6.1"/>
+            <path d="M37 164a90 90 0 0 1-20-29m146 29a90 90 0 0 0 20-29" stroke="#fff" stroke-opacity=".34" stroke-width="3"/>
+            <path id="pullArc" d="M17 135a90 90 0 0 0 20 29m146-29a90 90 0 0 1-20 29" pathLength="200" stroke="var(--stop)" stroke-width="4"/>
+            <circle cx="100" cy="100" r="21" stroke="#fff" stroke-opacity=".34"/>
+          </g>
+        </svg>
+        <div id="stickBall"><span>手刹</span></div>
       </div>
     </div>
     <div id="pad">
@@ -304,11 +413,19 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
     <div class="panel guide-panel">
       <div class="rowHeading"><h3 id="infoHeading"></h3><button id="closeInfo" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
       <div id="howTo">
-        <div><b>手刹起步</b><p>按住右下圆钮，等领航员倒数五秒。绿灯松手，全油起跑。提前超过 0.25 秒松手会罚时 5 秒。</p></div>
-        <div><b>左手转向</b><p>在横条上左右滑动，松手回正。速度越快，转向幅度越要小。</p></div>
-        <div><b>右手刹车</b><p>下滑越远，刹车越重。松开恢复自动油门，入弯前记得自己减速。</p></div>
-        <div><b>手刹漂移</b><p>入弯带方向，按住手刹或滑到底保持甩尾。上推缓松，抬手即放。刹车中也能快速下滑短拉手刹。</p></div>
-        <div><b>路书</b><p>数字 1 最急，6 最缓。看准内侧绿桩再切弯。右上圆点显示加速、刹车和转弯时的惯性方向。</p></div>
+        <section class="line-option">
+          <button id="lineSwitch" role="switch" aria-checked="true" aria-describedby="lineHints">最佳走线<span aria-hidden="true"></span></button>
+          <div id="lineHints"><span>保持车速</span><span>准备减速</span><span>刹车</span></div>
+        </section>
+        <h4>驾驶说明</h4>
+        <div class="one"><b>单手起跑</b><p>按住圆球拉手刹，等五秒倒数。绿灯松手，圆球回弹，高转速起跑。提前超过 0.25 秒松手会罚时 5 秒。</p></div>
+        <div class="one"><b>转向与刹车</b><p>在屏幕下方落指，左右滑动转向，下拉越深刹车越重。轻轻斜拉可以边刹边转，松手回正并自动加油。</p></div>
+        <div class="one"><b>手刹漂移</b><p>先下拉刹车，再快速向弯内横拨。圆球变橙后保持斜拉，出弯时上推松刹或反打回正。</p></div>
+        <div class="two"><b>手刹起步</b><p>按住右下圆钮，等领航员倒数五秒。绿灯松手，全油起跑。提前超过 0.25 秒松手会罚时 5 秒。</p></div>
+        <div class="two"><b>左手转向</b><p>在横条上左右滑动，松手回正。速度越快，转向幅度越要小。</p></div>
+        <div class="two"><b>右手刹车</b><p>下滑越远，刹车越重。松开恢复自动油门，入弯前记得自己减速。</p></div>
+        <div class="two"><b>手刹漂移</b><p>入弯带方向，按住手刹或滑到底保持甩尾。上推缓松，抬手即放。刹车中也能快速下滑短拉手刹。</p></div>
+        <div><b>路书</b><p>数字 1 最急，6 最缓。看准内侧绿桩再切弯。右上圆点显示惯性方向，大数字为挡位，旁边为车速，下方为发动机转速。黄灯表示刹车，橙红灯表示手刹。</p></div>
       </div>
       <div id="specPanel">
         <div id="motorType"></div>
@@ -322,8 +439,9 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
   <section id="sheet" hidden>
     <div class="panel">
       <div class="eyebrow"><span class="dash"></span><span id="panelStage"></span></div>
-      <h3 id="title"></h3>
+      <div class="rowHeading"><h3 id="title"></h3><button id="pauseSettings" aria-label="游戏设置" aria-haspopup="dialog"></button></div>
       <div id="result" hidden><div id="finalTime"></div><div id="penaltyResult" hidden></div><div class="row"><span id="personal"></span><b id="panelRecord"></b></div></div>
+      <div id="pauseModes" class="control-switch" role="group" aria-label="操控模式"></div>
       <button class="primary" id="resume">继续比赛</button>
       <button class="primary" id="retry">重新挑战</button>
       <button id="home">返回选车</button>
@@ -346,6 +464,6 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
     document.getElementById('reload').hidden=false;
   },true);
 </script>
-<script src="./rally.dfcc7ffac9f7.js"></script>
+<script src="./rally.16eacbb0b4ca.js"></script>
 </body>
 </html>
