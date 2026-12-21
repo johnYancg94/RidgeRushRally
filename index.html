@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Ridge Rush">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<meta name="version" content="0.6.2">
+<meta name="version" content="0.7.0">
 <style>
 /* Portrait rally dashboard. All controls are scaled against the play surface. */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:none}
@@ -212,21 +212,23 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
 #rail b,#brakeTrack b{position:absolute;background:var(--ivory);box-shadow:0 1px 4px #070b1190;pointer-events:none;border-radius:2cqw}
 #rail b{width:10%;height:41%;left:50%;transform:translateX(-50%)}
 #rail b:after{content:"";position:absolute;inset:25% calc(50% - 1px);background:#131b2059;border-radius:1px}
-#brake{width:19.5cqw;height:min(47cqw,26.5cqh);flex-direction:column;cursor:ns-resize;--pull:0%;--dial:clamp(min(45px,16cqw),14cqw,7.9cqh)}
+#brake{width:19.5cqw;height:min(55cqw,30.5cqh);flex-direction:column;cursor:ns-resize;--pull:0%;--dial:clamp(min(45px,16cqw),14cqw,7.9cqh)}
 #brake:before{left:-4cqw;top:-3cqw}
 #brake:after{inset:1% auto calc(3.4% + var(--dial) + 1.7cqw);width:calc(var(--dial) - 2cqw)}
-#brake strong{font:600 min(3.04cqw,1.7cqh)/1 var(--type);letter-spacing:.06em;position:absolute;top:7%;white-space:nowrap;text-shadow:0 1px 3px #0009}
-#brakeTrack{position:absolute;top:23%;bottom:41.5%;width:71%;display:flex;justify-content:center}
+#brake strong{font:600 min(3.04cqw,1.7cqh)/1 var(--type);letter-spacing:.06em;position:absolute;top:6.3%;white-space:nowrap;text-shadow:0 1px 3px #0009}
+#brakeTrack{position:absolute;top:19.7%;bottom:max(33.6%,calc(3.4% + var(--dial) + clamp(8px,2.55cqw,17px)));width:71%;display:flex;justify-content:center}
 #brakeTrack i{width:2px;height:100%;background:linear-gradient(var(--pedal) var(--pull),#edf4fa70 var(--pull))}
-#brakeTrack b{top:var(--pull);width:52%;height:14%;transform:translateY(-50%)}
-#brakeTrack svg{width:33%;height:42%;position:absolute;top:48%;filter:drop-shadow(0 1px 2px #030910)}
+#brakeTrack i:after{content:"";position:absolute;top:26%;left:50%;transform:translate(-50%,-50%);width:2.6cqw;height:1.5px;border-radius:1px;background:#ffe4aeae}
+#pad.sliding #brakeTrack i:after{visibility:hidden}
+#brakeTrack b{top:var(--pull);width:56%;height:clamp(10px,2.85cqw,17px);transform:translateY(-50%)}
+#brakeTrack svg{width:33%;height:29%;position:absolute;top:53%;filter:drop-shadow(0 1px 2px #030910)}
 #brake.active #brakeTrack b{background:var(--pedal)}
 #brake.active svg{visibility:hidden}
 #brake.active strong{color:var(--pedal)}
 #handbrake{position:absolute;bottom:3.4%;width:var(--dial);aspect-ratio:1;border-radius:50%;border:1.5px solid #fff9;color:var(--ivory);background:#12181db5;font:700 min(3.3cqw,1.85cqh) var(--type);box-shadow:0 2px 6px #0004;transition:none;opacity:1;-webkit-touch-callout:none}
 #pad.sliding{--pedal:#ffa779}
 #pad.sliding #brake strong{visibility:hidden}
-#pad.sliding #brakeTrack svg{visibility:visible;top:-54%;transform:rotate(180deg);color:var(--pedal)}
+#pad.sliding #brakeTrack svg{visibility:visible;top:-36%;transform:rotate(180deg);color:var(--pedal)}
 #handbrake[aria-pressed=true],#race[data-start=ready] #handbrake{color:#30160a;background:#ffa473;border-color:#ffdac3;box-shadow:0 0 0 1cqw #ff844333,0 2px 7px #0004}
 #race[data-start=green] #handbrake{background:var(--acid);border-color:white;color:#152003;box-shadow:0 0 0 1cqw #c8ff393a}
 #race[data-start] #rail{opacity:.62}
@@ -379,7 +381,7 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
       <div class="garageLabel">
         <div class="eyebrow" id="make"></div>
         <div id="selection" aria-label="选择赛车">
-          <button aria-label="Mini Cooper S"></button><button aria-label="Fulvia Coupé HF"></button><button aria-label="Polo GTI R5"></button><button aria-label="Rally 037"></button>
+          <button aria-label="岚雀 12F"></button><button aria-label="弦月 V4"></button><button aria-label="巡隼 T4"></button><button aria-label="焰矢 MR"></button>
         </div>
       </div>
       <div class="choice">
@@ -469,7 +471,7 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
         <i></i><b></b>
         <span data-side="1"><svg viewBox="0 0 30 30"><path d="m10 5 10 10-10 10" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </div>
-      <div id="brake" role="group" aria-label="下滑刹车，滑入底部圆钮拉手刹">
+      <div id="brake" role="group" aria-label="轻拉收油，过刻度刹车，滑入圆钮拉手刹">
         <strong>刹车</strong>
         <div id="brakeTrack">
           <i></i>
@@ -490,11 +492,11 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
         </section>
         <h4>驾驶说明</h4>
         <div class="one"><b>自动起跑</b><p>点「开始比赛」后自动拉手刹。倒数五秒，绿灯亮起时全油门弹射起步。</p></div>
-        <div class="one"><b>左右转向</b><p>在屏幕下方左右滑动，松手回正。系统按弯道和路面自动加减速，刹车时右上方亮黄灯。</p></div>
+        <div class="one"><b>左右转向</b><p>在屏幕下方左右滑动，松手回正。系统按路况控速，出弯稳稳回正可以更早给油。</p></div>
         <div class="one"><b>重心漂移</b><p>入弯前轻拨向外，再快速大幅打向弯内，借重心转移甩尾。减小转向或轻轻反打，车尾就会收回来。</p></div>
         <div class="two"><b>手刹起步</b><p>按住右下圆钮，等领航员倒数五秒。绿灯松手，全油起跑。提前超过 0.25 秒松手会罚时 5 秒。</p></div>
         <div class="two"><b>左手转向</b><p>在横条上左右滑动，松手回正。速度越快，转向幅度越要小。</p></div>
-        <div class="two"><b>右手刹车</b><p>下滑越远，刹车越重。松开恢复自动油门，入弯前记得自己减速。</p></div>
+        <div class="two"><b>右手刹车</b><p>轻拉收油，越过短刻度开始刹车，越拉越重。松手恢复全油门。</p></div>
         <div class="two"><b>手刹漂移</b><p>入弯带方向，按住手刹或滑到底保持甩尾。上推缓松，抬手即放。刹车中也能快速下滑短拉手刹。</p></div>
         <div><b>路书</b><p>数字 1 最急，6 最缓。看准内侧绿桩再切弯。右上圆点显示惯性方向，大数字为挡位，旁边为车速，下方为发动机转速。黄灯表示刹车，橙红灯表示手刹。</p></div>
       </div>
@@ -548,6 +550,6 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
     document.getElementById('reload').hidden=false;
   },true);
 </script>
-<script src="./rally.bcc8f0c19dd7.js"></script>
+<script src="./rally.ea46d99d58d8.js"></script>
 </body>
 </html>
