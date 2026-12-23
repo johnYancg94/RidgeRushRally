@@ -24,6 +24,6 @@
 
 ## 声音与渲染
 
-领航词依据赛段编写，普通话男声使用 [Qwen3-TTS CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) 的同一预设音色在本地合成。报弯沿用起跑倒数的合成声音，连续录制多条指令后按赛道位置分句，统一做均衡、动态处理和压缩。游戏只包含处理后的语音。发动机、换挡、轮胎和砂石音效由 Web Audio 实时合成。进气、排气、机械增压和涡轮泄压随转速与负荷变化。
+路书按赛段编写。普通话领航员由 [Zyphra ZONOS3-Small](https://www.zyphra.com/our-work/zonos3-small) 合成。起步、部分弯道与冲线使用选定的 E 版原声，其余口令以这段合成语音为参考补录。游戏随包提供经过剪辑、均衡与动态处理的语音片段。发动机、换挡、轮胎和砂石音效由 Web Audio 实时合成。进气、排气、机械增压和涡轮泄压随转速与负荷变化。
 
 WebGL 渲染使用 Three.js r160，随附 MIT 许可和版权声明。

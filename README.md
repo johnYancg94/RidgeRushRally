@@ -1,15 +1,15 @@
 # Ridge Rush Rally · 山脊拉力赛
 
-[双手模式试玩](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.0&mode=dual&stage=alder&car=12f)　·　[单手模式试玩](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.0&mode=single&stage=alder&car=t4)　·　[打开游戏](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.0)　·　[下载 v0.7.0 网页包与二维码](https://github.com/johnYancg94/RidgeRushRally/releases/tag/v0.7.0)
+[双手模式试玩](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.1&mode=dual&stage=alder&car=12f)　·　[单手模式试玩](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.1&mode=single&stage=alder&car=t4)　·　[打开游戏](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.1)　·　[下载 v0.7.1 网页包与二维码](https://github.com/johnYancg94/RidgeRushRally/releases/tag/v0.7.1)
 
-点车库上方的 **选赛段**，按难度选择路线。第一次玩可以先用 [单手模式上林道驾校](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.0&mode=single&stage=academy)。从林间直道起步，跟随路书依次通过左四、右三和左四长弯。提示会根据转向、车速和制动情况更新。完成训练后可直接前往第一条计时赛段。
+点车库上方的 **选赛段**，按难度选择路线。第一次玩可以先用 [单手模式上林道驾校](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.1&mode=single&stage=academy)。从林间直道起步，跟随路书依次通过左四、右三和左四长弯。提示会根据转向、车速和制动情况更新。完成训练后可直接前往第一条计时赛段。
 
 | 赛段 | 难度 | 长度 | 弯道 | 净高差 | 主要路况 |
 | --- | --- | ---: | ---: | ---: | --- |
-| [林道驾校](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.0&stage=academy) | 新手 | 384 米 | 3 | 降 28 米 | 杉岚林道 2,052–2,436 米的林间柏油路，起步段拉直，练习时限制加速 |
-| [SS 01 赤岩峡谷](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.0&stage=canyon) | 简单 | 2.23 公里 | 15 | 降 54 米 | 开阔快弯、天然石拱和 6 段浮沙 |
-| [SS 02 杉岚林道](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.0&stage=alder) | 进阶 | 3.70 公里 | 31 | 降 117 米 | 64% 碎石、36% 柏油，两次路面转换 |
-| [SS 03 云脊垭口](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.0&stage=cloud) | 困难 | 4.69 公里 | 43 | 升 283 米 | 7 个发卡弯、两座防雪廊和 8 段湿柏油 |
+| [林道驾校](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.1&stage=academy) | 新手 | 384 米 | 3 | 降 28 米 | 杉岚林道 2,052–2,436 米的林间柏油路，起步段拉直，练习时限制加速 |
+| [SS 01 赤岩峡谷](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.1&stage=canyon) | 简单 | 2.23 公里 | 15 | 降 54 米 | 开阔快弯、天然石拱和 6 段浮沙 |
+| [SS 02 杉岚林道](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.1&stage=alder) | 进阶 | 3.70 公里 | 31 | 降 117 米 | 64% 碎石、36% 柏油，两次路面转换 |
+| [SS 03 云脊垭口](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.1&stage=cloud) | 困难 | 4.69 公里 | 43 | 升 283 米 | 7 个发卡弯、两座防雪廊和 8 段湿柏油 |
 
 峡谷石拱与岩壁的投影沿道路预先计算，远处就能看见阴影边界，靠近时和实时投影衔接。砂砾会堆在弯外和沟底。透过硬土、松散碎石和压实痕迹，可以看见浅色浮沙横穿路面。垭口遇到反光的湿柏油也要提前减速。左上方的路线预览会用浅黄和蓝色标出前方的浮沙和湿路。抓地力在路面交界处逐渐变化。
 
@@ -51,6 +51,8 @@
 
 ## 听路书
 
+四条路线共用 E 版普通话领航员。倒数和起跑灯同步，绿灯时两声「出发」连读。听到「不切」时留在路面上。语音随游戏加载，行驶中无需在线合成。
+
 领航员按车速提前报弯，**1 最急，6 最缓**。遇到「右一」「左一」要留出进弯空间，双手模式要提前刹车。只有听到「可切」并看到弯内的绿色标桩时，才适合压内侧路肩。左上路线图可以点按收起或展开。右上圆点显示惯性方向，亮色大数字代表挡位，旁边为车速，下面为发动机转速。制动时会显示黄色「刹车」或橙红色「手刹」和力度条。
 
 右上角可静音或暂停。切换应用会暂停比赛，倒计时被中断后，单手模式会重新倒计时，双手模式要重新拉手刹。各赛段、各车辆的个人最佳成绩分别保存在当前浏览器，抢跑罚时计入成绩。清除站点数据或更换浏览器可能丢失记录。
@@ -59,10 +61,10 @@
 
 | 车型 | 驱动与变速箱 | 功率 | 扭矩 | 车重 |
 | --- | --- | --- | --- | --- |
-| [1964 岚雀 12F](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.0&car=12f) | 前驱 · 4 挡手动 | 115 PS | 150 Nm | 620 kg |
-| [1970 弦月 V4](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.0&car=v4) | 前驱 · 5 挡手动 | 165 PS | 172 Nm | 780 kg |
-| [2018 巡隼 T4](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.0&car=t4) | 四驱 · 5 挡序列式 | 272 PS | 400 Nm | 1,230 kg |
-| [1983 焰矢 MR](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.0&car=mr) | 中置后驱 · 5 挡手动 | 284 PS | 299 Nm | 960 kg |
+| [1964 岚雀 12F](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.1&car=12f) | 前驱 · 4 挡手动 | 115 PS | 150 Nm | 620 kg |
+| [1970 弦月 V4](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.1&car=v4) | 前驱 · 5 挡手动 | 165 PS | 172 Nm | 780 kg |
+| [2018 巡隼 T4](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.1&car=t4) | 四驱 · 5 挡序列式 | 272 PS | 400 Nm | 1,230 kg |
+| [1983 焰矢 MR](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.1&car=mr) | 中置后驱 · 5 挡手动 | 284 PS | 299 Nm | 960 kg |
 
 四辆赛车采用虚构名称、自绘车标与车队涂装，按不同年代的拉力车设计。游戏与现实车厂、赛事和赞助商没有官方合作关系。旧版链接和本机成绩可以继续使用。
 
@@ -75,7 +77,7 @@
 
 ## 在手机上看帧率
 
-用[性能显示入口](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.0&mode=single&stage=alder&car=t4&stats=1)上赛道。起跑后，左侧地图下方显示最近约四秒的平均帧率、P95 帧间隔、超过 24 毫秒的帧数和实际绘制分辨率。P95 为 16.7 毫秒表示 95% 的帧间隔不超过 16.7 毫秒。统计使用提交绘制时的浏览器动画回调时间戳，排除暂停、倒计时和因积压而跳过的绘制请求。它反映游戏提交画面的频率，屏幕最终显示的帧率还取决于浏览器合成和刷新。暂停和完赛时可以在面板上查看整段平均帧率、P95、最长帧间隔、长帧数量及最低绘制分辨率。统计只保留在本次驾驶中，重新挑战时清零。正常游戏入口默认隐藏。
+用[性能显示入口](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.1&mode=single&stage=alder&car=t4&stats=1)上赛道。起跑后，左侧地图下方显示最近约四秒的平均帧率、P95 帧间隔、超过 24 毫秒的帧数和实际绘制分辨率。P95 为 16.7 毫秒表示 95% 的帧间隔不超过 16.7 毫秒。统计使用提交绘制时的浏览器动画回调时间戳，排除暂停、倒计时和因积压而跳过的绘制请求。它反映游戏提交画面的频率，屏幕最终显示的帧率还取决于浏览器合成和刷新。暂停和完赛时可以在面板上查看整段平均帧率、P95、最长帧间隔、长帧数量及最低绘制分辨率。统计只保留在本次驾驶中，重新挑战时清零。正常游戏入口默认隐藏。
 
 支持后台绘制的浏览器会把 3D 渲染放在单独的线程上，让触控和物理更新保持响应。如果绘制线程中断，比赛会自动暂停，画面恢复后可继续驾驶。游戏会检查浏览器的多重绘制支持，缺少这项扩展时会使用同样的模型、贴图和阴影分开绘制。比赛跟随浏览器的刷新节奏。持续高负荷下仍会使用原有的自适应分辨率。设备温度、省电模式、浏览器和屏幕刷新设置都可能影响实际表现。
 
