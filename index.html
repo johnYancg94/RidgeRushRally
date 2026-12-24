@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Ridge Rush">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<meta name="version" content="0.7.1">
+<meta name="version" content="0.7.2">
 <style>
 /* Portrait rally dashboard. All controls are scaled against the play surface. */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:none}
@@ -56,8 +56,19 @@ h1{margin:.21em 0 .124em;font-size:min(8.81cqw,4.72cqh);font-weight:900;line-hei
 .legend span:nth-child(2):before{background:var(--orange)}
 #inspect{position:relative;flex:1;min-height:0;cursor:grab}
 #inspect:active{cursor:grabbing}
+#detailState{position:absolute;bottom:1.46cqh;left:0;pointer-events:none;font-size:min(2.65cqw,1.42cqh);font-weight:600;color:#eef1efda;text-shadow:0 1px 4px #000;letter-spacing:.035em;font-variant-numeric:tabular-nums}
 #inspect span{pointer-events:none;position:absolute;bottom:1.4cqh;left:50%;transform:translateX(-50%);font:700 min(2.71cqw,1.46cqh) Arial;gap:.35em;color:#f0f2f0df;letter-spacing:.076em;filter:drop-shadow(0 1px 3px #000c)}
 #inspect svg{width:2.55em}
+.stageNav{position:absolute;top:23%;transform:translateY(-50%);width:max(56px,16cqw);height:clamp(60px,9.8cqh,96px);gap:.62em;flex-direction:column;font-size:min(2.9cqw,1.54cqh);text-shadow:0 1px 4px #020505;isolation:isolate}
+.stageNav:before{content:"";position:absolute;inset:-9% -21% -12% 0;z-index:-1;background:radial-gradient(ellipse 95% 60% at 0 50%,#03090dbd,#03090d00)}
+#prevStage{left:calc(-1 * var(--s))}
+#nextStage{right:calc(-1 * var(--s))}
+#nextStage:before{transform:scaleX(-1);inset:-9% 0 -12% -21%}
+#inspect .stageNav svg{width:min(7.7cqw,4.4cqh);height:auto;fill:none;stroke:#fff;stroke-width:4;stroke-linejoin:miter;stroke-linecap:square;filter:drop-shadow(0 1px 4px #010607)}
+.stageNav small{font-size:1em;font-weight:700;letter-spacing:.03em;color:#fcfcf9}
+.stageNav:active svg{stroke:var(--orange)}
+#menu[aria-busy] .stageNav{opacity:.57}
+#menu[aria-busy] #start{opacity:.68}
 .choice,.row,.rowHeading,.garageLabel,#launchPanel{justify-content:space-between}
 #garage{padding-bottom:.58cqh;text-shadow:0 1px 6px #03070877}
 #make{letter-spacing:.106em}
@@ -271,6 +282,7 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
 #loading:has(#reload:not([hidden])) .loading-line{display:none}
 .loading-line{width:55cqw;height:2px;background:#344047;position:relative;overflow:hidden}
 .loading-line:after{content:"";position:absolute;width:39%;top:0;left:0;height:2px;background:var(--orange);animation:acquire 1.35s ease-in-out infinite}
+.loading-line[style*="--loaded"]:after{width:100%;transform-origin:left;transform:scaleX(var(--loaded));animation:none;transition:transform .12s linear}
 @keyframes acquire{from{transform:translateX(-110%)}to{transform:translateX(315%)}}
 #loading p{font-size:min(3.65cqw,2cqh);color:#bdc6cb;text-align:center}
 #sheet .panel{border-top-color:var(--orange)}
@@ -282,11 +294,22 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
 #pauseSettings{margin:0 0 1.36cqh;width:max(44px,min(11cqw,6cqh));aspect-ratio:1;border:1px solid var(--edge);border-radius:50%;font-size:min(3.7cqw,2.12cqh)}
 #pauseSettings:hover{background:#69747655}
 .line-option{margin-top:1.93cqh;padding:1.2cqh 0 2.25cqh;border-block:1px solid #ffffff26}
-#lineSwitch{width:100%;margin:0;justify-content:space-between;min-height:44px;font-size:min(4.45cqw,2.56cqh);letter-spacing:.035em}
-#lineSwitch span{display:flex;align-items:center;justify-content:flex-start;width:47px;height:26px;border-radius:18px;padding:3px;background:#50585d;transition:background .14s}
-#lineSwitch span:after{content:"";width:20px;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 1px 4px #16191c70;transition:transform .14s}
-#lineSwitch[aria-checked=true] span{background:var(--orange)}
-#lineSwitch[aria-checked=true] span:after{transform:translateX(21px)}
+#howTo [role=switch],.qualityLabel{width:100%;margin:0;justify-content:space-between;min-height:44px;font-size:min(4.45cqw,2.56cqh);letter-spacing:.035em}
+#howTo [role=switch] span{display:flex;align-items:center;justify-content:flex-start;width:47px;height:26px;border-radius:18px;padding:3px;background:#50585d;transition:background .14s}
+#howTo [role=switch] span:after{content:"";width:20px;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 1px 4px #16191c70;transition:transform .14s}
+#howTo [aria-checked=true] span{background:var(--orange)}
+#howTo [aria-checked=true] span:after{transform:translateX(21px)}
+.preferences{margin-top:1.8cqh;padding-top:.6cqh;border-top:1px solid #ffffff26}
+.preferences+.line-option{margin-top:0;border-top:0;padding-top:0}
+.qualityLabel{display:flex;align-items:center;font-weight:700}
+#qualityHint{font-size:.75em;color:#bdc7c9;font-weight:500}
+#qualityChoice{display:grid;grid-template-columns:repeat(4,1fr);background:#ffffff0a;border-radius:4px;margin:.2cqh 0 1.6cqh;overflow:hidden;border:1px solid #ffffff21}
+#qualityChoice button{height:max(44px,5.25cqh);margin:0;color:#c3cacc;font-size:min(4cqw,2.24cqh)}
+#qualityChoice button+button{border-left:1px solid #ffffff19}
+#qualityChoice button[aria-pressed=true]{background:#ff5b2d2e;color:#ff8761;box-shadow:inset 0 -3px var(--orange)}
+#frameRate{position:absolute;z-index:4;top:calc(var(--safe) + 24.2cqh);left:var(--s);background:#081016b8;color:#fff;font:700 min(2.88cqw,1.55cqh)/1.5 Arial;padding:.2em .62em;pointer-events:none;border-radius:3px;font-variant-numeric:tabular-nums}
+#frameRate:empty,#screen:has(#sheet:not([hidden])) #frameRate,#screen:has(#info:not([hidden])) #frameRate,#screen:has(#itinerary:not([hidden])) #frameRate{display:none}
+[data-mode=menu] #frameRate{top:calc(var(--safe) + 5.9cqh);left:auto;right:var(--s)}
 #lineHints{display:flex;align-items:center;margin-top:.82cqh;gap:5cqw;color:#d4dade;font-size:min(3.27cqw,1.89cqh);font-weight:600}
 #lineHints span{display:flex;align-items:center;gap:1.55cqw;white-space:nowrap}
 #lineHints span:before{content:"";width:.99em;height:.73em;clip-path:polygon(50% 0,100% 53%,100% 100%,50% 51%,0 100%,0 53%);background:#39e4ed}
@@ -375,13 +398,16 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
       </div>
     </section>
     <div id="inspect" aria-label="拖动查看赛车不同角度">
+      <output id="detailState" aria-live="off" hidden></output>
+      <button id="prevStage" class="stageNav" aria-label="上一赛段" aria-controls="stages"><svg viewBox="0 0 32 40" aria-hidden="true"><path d="M24 4 9 20l15 16"/></svg><small></small></button>
+      <button id="nextStage" class="stageNav" aria-label="下一赛段" aria-controls="stages"><svg viewBox="0 0 32 40" aria-hidden="true"><path d="M8 4 23 20 8 36"/></svg><small></small></button>
       <span><svg viewBox="0 0 32 17"><path d="M24 3c4 1 6 3 6 5.5C30 12 24 15 16 15S2 12 2 8.5C2 5 8 2 16 2h3m-4-2 4 2-4 3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>360°</span>
     </div>
     <section id="garage" aria-label="赛车选择">
       <div class="garageLabel">
         <div class="eyebrow" id="make"></div>
         <div id="selection" aria-label="选择赛车">
-          <button aria-label="岚雀 12F"></button><button aria-label="弦月 V4"></button><button aria-label="巡隼 T4"></button><button aria-label="焰矢 MR"></button>
+          <button></button><button></button><button></button><button></button>
         </div>
       </div>
       <div class="choice">
@@ -486,6 +512,15 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
     <div class="panel guide-panel">
       <div class="rowHeading"><h3 id="infoHeading"></h3><button id="closeInfo" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
       <div id="howTo">
+        <section class="preferences">
+          <div class="qualityLabel">画质<small id="qualityHint"></small></div>
+          <div id="qualityChoice" role="group" aria-label="渲染画质">
+            <button data-quality="auto">自动</button><button data-quality="low">低</button>
+            <button data-quality="medium">中</button><button data-quality="high">高</button>
+          </div>
+          <button id="fpsSwitch" role="switch" aria-checked="false">显示帧率<span aria-hidden="true"></span></button>
+          <button id="musicSwitch" role="switch" aria-checked="true">主界面音乐<span aria-hidden="true"></span></button>
+        </section>
         <section class="line-option">
           <button id="lineSwitch" role="switch" aria-checked="false" aria-describedby="lineHints">最佳走线<span aria-hidden="true"></span></button>
           <div id="lineHints"><span>保持车速</span><span>准备减速</span><span>刹车</span></div>
@@ -536,11 +571,12 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
   <div id="loading">
     <div class="brand">RIDGE RUSH <b>RALLY</b></div>
     <div class="loading-line"></div>
-    <p role="status">正在准备赛段…</p>
+    <p role="status">正在加载游戏程序…</p>
     <button id="reload" class="primary" hidden>重新加载</button>
   </div>
 </main>
 <script>
+  if(location.protocol!=='file:')document.querySelector('#loading p').textContent='正在下载资源 · 游戏程序';
   document.getElementById('reload').onclick=()=>location.reload();
   document.addEventListener('error',event=>{
     if(event.target?.tagName!=='SCRIPT')return;
@@ -550,6 +586,7 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
     document.getElementById('reload').hidden=false;
   },true);
 </script>
-<script src="./rally.5fa9864a6b66.js"></script>
+<script>globalThis.rallyManifest={"files":{"alder":["alder.95f6c2a3246e.js",5002888],"narrows":["narrows.85e69cc7ec78.js",2323307],"summit":["summit.26b8c5f1d14e.js",1648724],"tarmac":["tarmac.64826e1804c8.js",943837],"stone":["stone.3bbe51e81995.js",360461],"shared":["shared.e23ca2b99130.js",1425650],"forest":["forest.bfb2f4b191bb.js",308870],"canyon":["canyon.b01e7ab832a6.js",416012],"cloud":["cloud.5659bf05e72d.js",135979],"brixton":["brixton.419ffd6e8cd7.js",108499],"fiorano":["fiorano.2e144e1ff6a5.js",100127],"vektor":["vektor.6e10946737ff.js",120446],"strada":["strada.7de5ca8a17f9.js",109458],"grid":["grid.8999b04721e9.js",122209],"voice":["voice.efebf12b13d4.js",1112771],"posters":["posters.6c0b65656136.js",335192],"music":["music.9b657e0fff30.mp3",1281120]},"garage":["forest","canyon","cloud"],"hd":[["alder","tarmac","shared"],["canyon","narrows","stone","shared"],["summit","tarmac","stone","shared"]],"routes":["alder","canyon","cloud","academy"],"cars":[["brixton","mini64","12f"],["fiorano","fulvia70","v4"],["vektor","polo18","t4"],["strada","rally037","mr"]]};(()=>{"use strict";const e=globalThis.rallyManifest,t="file:"===location.protocol,r=document.getElementById("loading"),o=r.querySelector("p"),n=r.querySelector(".loading-line"),a=new Map,l=new Map,s=new Map,i=new Set,c={};function d(e,t){document.getElementById("reload").hidden&&(o.textContent!==e&&(o.textContent=e),null==t?n.style.removeProperty("--loaded"):n.style.setProperty("--loaded",Math.max(.01,Math.min(1,t))))}function g(e,t){s.set(e,t);for(const r of i)r()}function h(r,o="high"){if(a.has(r))return Promise.resolve(a.get(r));if(l.has(r))return l.get(r);const n=async function(r,o){const[n,a]=e.files[r],l="./"+n;if(t){await new Promise(((e,t)=>{const r=document.createElement("script");r.onload=()=>{r.remove(),e()},r.onerror=()=>{r.remove(),t(Error("Missing "+n))},r.src=l,document.head.appendChild(r)}));const e=c[r];if(delete c[r],!e)throw Error("Invalid "+n);return e}const s=new AbortController;let i;const d=()=>{clearTimeout(i),i=setTimeout((()=>s.abort()),2e4)};d();try{const e=await fetch(l,{signal:s.signal,priority:o});if(!e.ok)throw Error(n+" HTTP "+e.status);let t;if(e.body?.getReader){const o=e.body.getReader(),l=new Uint8Array(a);let s=0;for(;;){const{done:e,value:t}=await o.read();if(e)break;d(),l.set(t,s),s+=t.length,g(r,s)}if(s!==a)throw Error("Incomplete "+n);t=(new TextDecoder).decode(l)}else t=await e.text();const i="globalThis.rrPiece("+JSON.stringify(r)+",";if(!t.startsWith(i)||!t.endsWith(");"))throw Error("Invalid "+n);return JSON.parse(t.slice(i.length,-2))}finally{clearTimeout(i)}}(r,o).then((t=>(a.set(r,t),g(r,e.files[r][1]),t))).finally((()=>l.delete(r)));return l.set(r,n),n}async function u(r,o,n){const a=()=>{const n=r.reduce(((t,r)=>t+e.files[r][1]),0),a=r.reduce(((e,t)=>e+(s.get(t)||0)),0)/n,l=Math.min(99,Math.floor(100*a));a<1&&d(t?"正在加载"+o+"…":"正在下载资源 · "+o+" "+l+"%",t?null:a)};n&&(i.add(a),a());try{return await Promise.all(r.map((e=>h(e,n?"high":"low"))))}finally{i.delete(a)}}function f(t){return!e||e.hd[t].every((e=>a.has(e)))}let m;if(globalThis.rrPiece=(e,t)=>{c[e]=t},e){const r=new URLSearchParams(location.search);let o=r.get("stage");const n=r.get("car")?.toLowerCase();let a=e.cars.findIndex((([,e,t])=>n===e||n===t));try{e.routes.includes(o)||(o=localStorage.getItem("rrr1.stage")),a<0&&(a=parseInt(localStorage.getItem("rrr1.forest.car"))||0)}catch{}const l=e.routes.indexOf(o);globalThis.rallyPanels=[];const c=e.cars[Math.min(e.cars.length-1,Math.max(a,0))][0],g=e.garage[l<0||3===l?0:l],u=e.files[g][1]+e.files[c][1];let f=-100;const m=()=>{if(t)return;const e=(s.get(g)||0)+(s.get(c)||0),r=performance.now();if(r-f<75&&e<u)return;f=r;const o=e/u;o<1?d("正在下载资源 · 赛段与赛车 "+Math.floor(100*o)+"%",o):d("正在下载资源 · 游戏程序")};i.add(m),Promise.all([h(g),h(c)]).finally((()=>i.delete(m))).then((()=>h("grid"))).catch((()=>{}))}globalThis.rallyStream={status:d,fail:function(e){r.hidden=!1,d(t?"游戏文件不完整。请解压全部文件再打开。":"资源下载中断，请检查网络后重新加载。"),document.getElementById("reload").hidden=!1,console.warn("Resource unavailable",e?.message)},grid:async function(){if(!e)return;const[t]=await u(["grid"],"起跑口令",!0);globalThis.rallyVoice=t},voice:function(){return e?m??=h("voice","high").then((e=>{Object.assign(globalThis.rallyVoice.clips,e),globalThis.rallyAudio?.loadNotes()})).catch((e=>{throw m=null,e})):Promise.resolve()},posters:async function(){e&&!globalThis.stagePosters&&(globalThis.stagePosters=await h("posters","low"))},detailed:f,surfaces:async function(t,r=!1,o=!0){if(!e)return globalThis.RallyArt;const n=r||f(t),a=n?e.hd[t]:[e.garage[t]],l=await u(a,n?"赛道材质":"赛段与车库",o);return Object.assign({},...l)},car:async function(t,r=!0){if(!e||globalThis.rallyPanels[t])return;const[o]=await u([e.cars[t][0]],"赛车",r);globalThis.rallyPanels[t]=o},detailProgress:function(r){const o=e.hd[r];let n=0,a=0;for(const t of o)n+=e.files[t][1],a+=s.get(t)||0;return t?1:Math.min(1,a/n)},music:e?"./"+e.files.music[0]:"./menu.mp3",packed:!!e}})();</script>
+<script src="./rally.6f0bef6c2be2.js"></script>
 </body>
 </html>
