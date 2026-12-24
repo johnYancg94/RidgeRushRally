@@ -1,15 +1,15 @@
 # Ridge Rush Rally · 山脊拉力赛
 
-[双手模式试玩](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.3&mode=dual&stage=alder&car=12f)　·　[单手模式试玩](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.3&mode=single&stage=alder&car=t4)　·　[打开游戏](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.3)　·　[下载 v0.7.3 网页包与二维码](https://github.com/johnYancg94/RidgeRushRally/releases/tag/v0.7.3)
+[双手模式试玩](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.4&mode=dual&stage=alder&car=12f)　·　[单手模式试玩](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.4&mode=single&stage=alder&car=t4)　·　[打开游戏](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.4)　·　[下载 v0.7.4 网页包与二维码](https://github.com/johnYancg94/RidgeRushRally/releases/tag/v0.7.4)
 
-点赛车左右的大箭头直接切换赛道，箭头下显示目的地。切换时保留当前画面，下载进度显示在车下方。新赛段准备好后，路线、成绩与画面同步切换。也可以点上方的 **选赛段**，按难度选择路线。第一次玩可以先用 [单手模式上林道驾校](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.3&mode=single&stage=academy)。从林间直道起步，跟随路书依次通过左四、右三和左四长弯。提示会根据转向、车速和制动情况更新。完成训练后可直接前往第一条计时赛段。
+点赛车左右的大箭头直接切换赛道，箭头下显示目的地。切换时保留当前画面，下载进度显示在车下方。新赛段准备好后，路线、成绩与画面同步切换。也可以点上方的 **选赛段**，按难度选择路线。第一次玩可以先用 [单手模式上林道驾校](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.4&mode=single&stage=academy)。从林间直道起步，跟随路书依次通过左四、右三和左四长弯。提示会根据转向、车速和制动情况更新。完成训练后可直接前往第一条计时赛段。
 
 | 赛段 | 难度 | 长度 | 弯道 | 净高差 | 主要路况 |
 | --- | --- | ---: | ---: | ---: | --- |
-| [林道驾校](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.3&stage=academy) | 新手 | 384 米 | 3 | 降 28 米 | 杉岚林道 2,052–2,436 米的林间柏油路，起步段拉直，练习时限制加速 |
-| [SS 01 赤岩峡谷](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.3&stage=canyon) | 简单 | 2.23 公里 | 15 | 降 54 米 | 开阔快弯、天然石拱和 6 段浮沙 |
-| [SS 02 杉岚林道](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.3&stage=alder) | 进阶 | 3.70 公里 | 31 | 降 117 米 | 64% 碎石、36% 柏油，两次路面转换 |
-| [SS 03 云脊垭口](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.3&stage=cloud) | 困难 | 4.69 公里 | 43 | 升 283 米 | 7 个发卡弯、两座防雪廊和 8 段湿柏油 |
+| [林道驾校](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.4&stage=academy) | 新手 | 384 米 | 3 | 降 28 米 | 杉岚林道 2,052–2,436 米的林间柏油路，起步段拉直，练习时限制加速 |
+| [SS 01 赤岩峡谷](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.4&stage=canyon) | 简单 | 2.23 公里 | 15 | 降 54 米 | 开阔快弯、天然石拱和 6 段浮沙 |
+| [SS 02 杉岚林道](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.4&stage=alder) | 进阶 | 3.70 公里 | 31 | 降 117 米 | 64% 碎石、36% 柏油，两次路面转换 |
+| [SS 03 云脊垭口](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.4&stage=cloud) | 困难 | 4.69 公里 | 43 | 升 283 米 | 7 个发卡弯、两座防雪廊和 8 段湿柏油 |
 
 峡谷石拱与岩壁的投影沿道路预先计算，从远景到近景使用同一份光照数据。砂砾会堆在弯外和沟底。透过硬土、松散碎石和压实痕迹，可以看见浅色浮沙横穿路面。垭口遇到反光的湿柏油也要提前减速。左上方的路线预览会用浅黄和蓝色标出前方的浮沙和湿路。抓地力在路面交界处逐渐变化。
 
@@ -30,7 +30,11 @@ iPhone 在 Safari 里点「分享 → 添加到主屏幕」，保留「作为网
 
 ## 读路面
 
-杉岚林道的碎石段有斜穿路面的冲沟、断续车辙和被压实的制动区。赤岩峡谷的硬土有较宽的起伏，浮沙在路肩堆高。云脊垭口和驾校的柏油细小起伏更轻，钢桥两端有短接缝。四个轮胎分别采样路面，先后压过同一处凹陷时，悬架和轮胎载荷会随之改变。高速走弯前尽量在线路平顺处完成重刹，过坡顶时少做大幅转向。
+用 [VEKTOR R5 跑杉岚林道](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.4&mode=single&stage=alder&car=t4)，起步直路约 **55 米** 就有第一道坡，冲线前约 **80 米** 还有一次更长的飞跳。也可以试试 [赤岩峡谷](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.4&mode=single&stage=canyon&car=t4)，在石拱和沙地之间感受硬土的长起伏。云脊垭口和驾校的柏油起伏更缓。
+
+**坡前定线，落地再转。** 坡顶能否飞起取决于车速、走线和车辆悬架。双手模式可以在坡前收速，慢慢贴地通过。四轮离地后，打方向和踩刹车都要等轮胎重新接地才能改变路线。留意车尾下方的光影和落地时溅起的砂砾，车身回稳后再加大转向。
+
+大坡之间仍有斜穿路面的冲沟、断续车辙、浮沙和桥面接缝。每个轮胎各自读取路面高度，前后轮依次压过同一处凹陷时，悬架和轮胎载荷会随之改变。
 
 路面由游戏按固定种子生成，复跑同一条走线时地形保持一致。没有使用其他游戏的赛道数据，也没有对应真实道路的激光点云。
 
@@ -75,10 +79,10 @@ iPhone 在 Safari 里点「分享 → 添加到主屏幕」，保留「作为网
 
 | 车型 | 驱动与变速箱 | 功率 | 扭矩 | 车重 |
 | --- | --- | --- | --- | --- |
-| [1964 Brixton 1275 S](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.3&car=12f) | 前驱 · 4 挡手动 | 115 PS | 150 Nm | 620 kg |
-| [1970 Fiorano V4 HF](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.3&car=v4) | 前驱 · 5 挡手动 | 165 PS | 172 Nm | 780 kg |
-| [2018 Vektor R5](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.3&car=t4) | 四驱 · 5 挡序列式 | 272 PS | 400 Nm | 1,230 kg |
-| [1983 Strada 037 SC](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.3&car=mr) | 中置后驱 · 5 挡手动 | 284 PS | 299 Nm | 960 kg |
+| [1964 Brixton 1275 S](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.4&car=12f) | 前驱 · 4 挡手动 | 115 PS | 150 Nm | 620 kg |
+| [1970 Fiorano V4 HF](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.4&car=v4) | 前驱 · 5 挡手动 | 165 PS | 172 Nm | 780 kg |
+| [2018 Vektor R5](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.4&car=t4) | 四驱 · 5 挡序列式 | 272 PS | 400 Nm | 1,230 kg |
+| [1983 Strada 037 SC](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.4&car=mr) | 中置后驱 · 5 挡手动 | 284 PS | 299 Nm | 960 kg |
 
 四辆赛车采用虚构名称、自绘车标与车队涂装，按不同年代的拉力车设计。游戏与现实车厂、赛事和赞助商没有官方合作关系。旧版链接和本机成绩可以继续使用。
 
@@ -95,7 +99,7 @@ iPhone 在 Safari 里点「分享 → 添加到主屏幕」，保留「作为网
 
 主界面播放原创器乐曲《First Split》。在部分手机上，首次触摸主界面后才会有声音。进入赛段时音乐停止，回到主界面继续。可以单独关闭主界面音乐，右上方的扬声器控制全部声音。
 
-用[性能显示入口](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.3&mode=single&stage=alder&car=t4&stats=1)上赛道。起跑后，左侧地图下方显示最近约四秒的平均帧率、P95 帧间隔、超过 24 毫秒的帧数和实际绘制分辨率。P95 为 16.7 毫秒表示 95% 的帧间隔不超过 16.7 毫秒。统计使用提交绘制时的浏览器动画回调时间戳，排除暂停、倒计时和因积压而跳过的绘制请求。它反映游戏提交画面的频率，屏幕最终显示的帧率还取决于浏览器合成和刷新。暂停和完赛时可以在面板上查看整段平均帧率、P95、最长帧间隔、长帧数量及最低绘制分辨率。统计只保留在本次驾驶中，重新挑战时清零。正常游戏入口默认隐藏。
+用[性能显示入口](https://johnyancg94.github.io/RidgeRushRally/?v=0.7.4&mode=single&stage=alder&car=t4&stats=1)上赛道。起跑后，左侧地图下方显示最近约四秒的平均帧率、P95 帧间隔、超过 24 毫秒的帧数和实际绘制分辨率。P95 为 16.7 毫秒表示 95% 的帧间隔不超过 16.7 毫秒。统计使用提交绘制时的浏览器动画回调时间戳，排除暂停、倒计时和因积压而跳过的绘制请求。它反映游戏提交画面的频率，屏幕最终显示的帧率还取决于浏览器合成和刷新。暂停和完赛时可以在面板上查看整段平均帧率、P95、最长帧间隔、长帧数量及最低绘制分辨率。统计只保留在本次驾驶中，重新挑战时清零。正常游戏入口默认隐藏。
 
 支持后台绘制的浏览器会把 3D 渲染放在单独的线程上，让触控和物理更新保持响应。如果绘制线程中断，比赛会自动暂停，画面恢复后可继续驾驶。游戏会检查浏览器的多重绘制支持，缺少这项扩展时会使用同样的模型、贴图和阴影分开绘制。比赛跟随浏览器的刷新节奏。持续高负荷下仍会使用原有的自适应分辨率。设备温度、省电模式、浏览器和屏幕刷新设置都可能影响实际表现。
 
