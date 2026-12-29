@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="manifest" id="installManifest">
 <script>if(location.protocol!=="file:")document.getElementById("installManifest").href="./manifest.webmanifest"</script>
-<meta name="version" content="0.9.0">
-<meta name="build" content="0.9.0">
+<meta name="version" content="0.10.1">
+<meta name="build" content="0.10.1">
 <style>
 /* Portrait rally dashboard. All controls are scaled against the play surface. */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:none}
@@ -152,6 +152,8 @@ dd{text-align:right;font-weight:650;color:white}
 /* Keep the gradient in game coordinates. Skip its transparent centre so
    software compositors only blend the top and bottom instrument bands. */
 [data-mode=run] #shading{--tint:linear-gradient(180deg,#02080fcc,transparent 22%,transparent 76%,#02070ab0);background:var(--tint)}
+/* The opaque cockpit already supplies a dark backdrop to the controls. */
+[data-mode=run]:is([data-view=cockpit],[data-view=dash]) #shading{--tint:linear-gradient(180deg,#02080fb3,transparent 22%,transparent 84%,#02070a29)}
 @supports (padding-bottom:round(down,75cqh,1px)){
 [data-mode=run] #shading{background:none}
 [data-mode=run] #shading::before,[data-mode=run] #shading::after{
@@ -234,6 +236,11 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
 #rail b:after{content:"";position:absolute;inset:25% calc(50% - 1px);background:#131b2059;border-radius:1px}
 #brake{width:19.5cqw;height:min(55cqw,30.5cqh);flex-direction:column;cursor:ns-resize;--pull:0%;--dial:clamp(min(45px,16cqw),14cqw,7.9cqh)}
 #brake:before{left:-4cqw;top:-3cqw}
+/* Move both brake markers together in the two onboard cameras. Keep
+   the same capture area and vertical throw beside the speedometer. */
+:is([data-view=cockpit],[data-view=dash]) #brake{--reach:min(4.35cqw,calc(11.25cqw - var(--dial)*.5));transform:translateX(var(--reach))}
+:is([data-view=cockpit],[data-view=dash]) #brake:before{left:calc(-4cqw - var(--reach))}
+:is([data-view=cockpit],[data-view=dash]) #brake:after{width:min(9.65cqw,calc(var(--dial) - 2cqw))}
 #brake:after{inset:1% auto calc(3.4% + var(--dial) + 1.7cqw);width:calc(var(--dial) - 2cqw)}
 #brake strong{font:600 min(3.04cqw,1.7cqh)/1 var(--type);letter-spacing:.06em;position:absolute;top:6.3%;white-space:nowrap;text-shadow:0 1px 3px #0009}
 #brakeTrack{position:absolute;top:19.7%;bottom:max(33.6%,calc(3.4% + var(--dial) + clamp(8px,2.55cqw,17px)));width:71%;display:flex;justify-content:center}
@@ -262,6 +269,9 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
 #stickBall{position:absolute;display:grid;place-items:center;left:50%;top:50%;width:18.9%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:linear-gradient(155deg,#fff5,transparent 64%),var(--cap);border:1px solid #ffffffb0;box-shadow:0 3px 6px #0005,0 0 0 3px #0a1218a3,0 0 0 4px #fff5,inset 0 -3px 6px #0002;transition:transform .21s cubic-bezier(.19,1.29,.36,1),background-color .13s}
 #stickBall:after{content:"";width:29%;height:29%;border-radius:50%;border:2px solid #0b131a4d;box-shadow:inset 0 1px 3px #0001}
 #stickZone.grabbed #stick,#stickZone.grabbed #stickBall{transition-property:background-color}
+/* Keep the full thumb hit area. Only lower the rail below the enlarged
+   dial faces in the forward seat. */
+[data-view=dash] #stick{bottom:max(calc(9.15cqh - var(--foot)),calc(var(--size)*.143))}
 #stickZone.braking{--cap:#ffcf76}
 #stickZone.sliding{--cap:#ff9166}
 #race[data-start=count] #stick,#race[data-start=red] #stick{opacity:.74}
@@ -377,6 +387,7 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
 /* Keep teaching under the car and outside both touch targets. */
 #lesson{--signal:#ffd47a;position:absolute;pointer-events:none;bottom:max(15.6cqh,calc(var(--foot) + 11.25cqh));left:4cqw;width:69cqw;display:flex;align-items:center;gap:2.6cqw;padding:.89cqh 3.35cqw 1.121cqh;background:linear-gradient(115deg,#080f15ee,#101820d6);border:1px solid #cfdeea3b;box-shadow:0 3px 14px #0003;border-radius:6px}
 [data-control=single] #lesson{left:12.5cqw;width:75cqw;bottom:max(20.55cqh,calc(var(--foot) + 14.16cqh))}
+:is([data-view=cockpit],[data-view=dash]) #lesson{left:12.5cqw;width:75cqw;bottom:auto;top:calc(var(--row) + 18.65cqh)}
 #lesson[data-icon=brake]{--signal:#ff905e}
 #lesson[data-icon=done]{--signal:var(--acid)}
 #lessonMark{width:min(6.7cqw,3.6cqh);height:min(6.7cqw,3.6cqh);flex:none;color:var(--signal)}
@@ -408,6 +419,24 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
 #timebox{position:relative}
 #liveGoal{position:absolute;top:50%;transform:translateY(-50%);right:-5cqw;display:flex;align-items:center;gap:.4em;background:#0a1219ab;font-size:min(3.04cqw,1.59cqh);font-weight:750;padding:.42em .62em;border-radius:.28em;white-space:pre;font-variant-numeric:tabular-nums}
 #liveGoal i{font-size:1.19em}
+/* In-race shortcuts stay outside the multi-touch steering zones. */
+#cycleView{display:none}
+[data-mode=run] #cycleView{display:flex}
+[data-mode=run] .header-btns{gap:1.32cqw}
+#mountNote,#assistStatus{position:absolute;text-align:center;border-radius:4px;pointer-events:none;color:var(--acid);background:#080f15df;font-size:min(3.3cqw,1.72cqh);font-weight:750}
+#mountNote{left:50%;top:calc(var(--safe) + 21cqh);transform:translateX(-50%);padding:.54em 1.04em;white-space:nowrap}
+#assistStatus{top:calc(100% + 4.82cqh);left:0;right:0;font:800 min(2.9cqw,1.58cqh)/1.75 Arial;color:#ffd179}
+.qualityLabel small{font-size:.74em;color:#bec9ce;letter-spacing:0;font-weight:600}
+.tuning{display:flex;border-radius:4px;background:#ffffff0a;border:1px solid #ffffff21;overflow:hidden;margin-bottom:.78cqh}
+#howTo .tuning button{height:max(44px,5.25cqh);min-width:0;flex:1;margin:0;font-size:min(3.72cqw,2.2cqh);color:#c3cacc;white-space:nowrap}
+.tuning button+button{border-left:1px solid #ffffff19}
+#howTo .tuning [aria-pressed=true]{background:#ff5b2d2e;color:#ff906d;box-shadow:inset 0 -3px var(--orange)}
+#howTo .preferences p{font-size:max(12px,min(3.37cqw,1.8cqh));line-height:1.48;color:#bcc8cc}
+#driverAids .qualityLabel{margin-top:.8cqh}
+#tryFeel{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:1.4cqw;align-items:center;margin:1.1cqh 0 .7cqh;color:#acbec9;font-size:max(12px,min(3.52cqw,2cqh))}
+#howTo #tryFeel button{height:44px;min-width:0;margin:0;padding:0;color:#e0f2f5;border:1px solid #ffffff34;font-size:1em;border-radius:4px;background:#94bada0d}
+#howTo #tryFeel button:is(:active,.playing){color:var(--acid);border-color:var(--acid)}
+#tryFeel button:disabled{opacity:.39}
 #stageNotice{position:absolute;bottom:1.03cqh;left:50%;transform:translateX(-50%);z-index:2;font-size:min(3.02cqw,1.63cqh);font-weight:700;line-height:1.42;padding:.52em .84em;background:#101820f7;border-left:3px solid var(--orange);white-space:nowrap;pointer-events:none;box-shadow:0 2px 10px #0004}
 #inspect .stageNav small{display:flex;align-items:center;justify-content:center;gap:.28em;white-space:nowrap}
 #inspect .stageNav .padlock,.padlock{width:.89em;height:1em;fill:currentColor;stroke:none;filter:none;flex:none}
@@ -436,6 +465,139 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
 #reward{color:var(--acid);white-space:pre-line;padding-bottom:.63cqh}
 #panelStage{letter-spacing:.074em}
 
+/* Rally school. The track drawing is the focal point on both the
+   instruction sheet and the post-drive review. */
+#schoolOpen{width:auto;min-width:18cqw;border-radius:3px;font-size:min(3.55cqw,2.08cqh);gap:.39em;color:#e9f4f5;background:#0d171e94}
+#schoolOpen svg{width:1.42em;height:1.42em;color:var(--acid)}
+[data-mode=run] #schoolOpen{display:none}
+[data-mode=menu] .brand{font-size:min(3.9cqw,2.16cqh);gap:.28em}
+#backToSchool{width:100%;min-height:44px;color:var(--acid);font-size:min(3.9cqw,2.17cqh)}
+#screen:has(#classroom:not([hidden])) #frameRate{display:none}
+#lineSwitch:disabled{opacity:.58}
+#classroom{--study:#65e1eb;--side:5.6cqw;z-index:8;inset:0;display:flex;flex-direction:column;background:linear-gradient(155deg,#13202bf7,#0a1219 54%,#070e14);padding:var(--safe) 0 var(--foot);font-size:clamp(13px,min(3.7cqw,1.9cqh),19px);color:#eaf0f4}
+.schoolTop,.schoolBottom,#courseList button,#checks button,#lessonControl,#choices,.scrubRow,#traceKey{display:flex;align-items:center}
+.schoolTop{flex:none;padding:0 var(--side) .95cqh;gap:2cqw;border-bottom:1px solid #ffffff24}
+.schoolTop button{min-height:42px;gap:.38em;font-size:1em}
+.schoolTop button svg{width:1.35em;height:1.35em}
+#schoolClose{border:1px solid #ffffff38;border-radius:50%;width:42px;margin-left:auto}
+#schoolProgress{font-size:.88em;font-weight:800;color:var(--acid);letter-spacing:.052em;margin-left:auto}
+#courseBack[hidden]+#schoolProgress{margin-left:0}
+#schoolBody{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:1.85cqh var(--side) 1.3cqh;scrollbar-width:thin}
+#schoolBody,#schoolBody *{touch-action:pan-y}
+#schoolTag{font-size:.93em;font-weight:800;letter-spacing:.075em;color:#ff956f;display:flex;align-items:center;gap:.82em}
+#schoolTag:before{content:'';display:block;width:1.12em;height:.83em;transform:skewX(-19deg);background:repeating-linear-gradient(90deg,var(--orange) 0 22%,transparent 22% 35%)}
+#schoolTitle{line-height:1.16;font-weight:900;font-size:min(6.9cqw,3.74cqh);letter-spacing:.012em;margin:.82cqh 0 .62cqh;outline:none}
+#studyMeta{font-size:.95em;font-weight:500;color:#b5c5cc;line-height:1.57}
+#courseList{margin-top:1.4cqh}
+#courseList button,#checks button{width:100%;justify-content:start;border-top:1px solid #ffffff21;text-align:left;gap:3.4cqw;padding:.65cqh 1.2cqw;min-height:max(53px,7.04cqh);font-size:1em}
+#courseList button:last-child,#checks button:last-child{border-bottom:1px solid #ffffff21}
+#courseList button:hover,#checks button:hover{background:#fff1}
+#courseList .current{background:linear-gradient(90deg,#ff60282b,#ff602805);box-shadow:inset 3px 0 var(--orange)}
+#courseList i,#checks i{width:1.7em;text-align:center;font:900 italic 1.32em Arial;color:#a1b1ba}
+#courseList .current i{color:#ff8051}
+#courseList strong,#courseList small{display:block}
+#courseList strong{font-size:1.12em}
+#courseList small{margin-top:.28em;color:#afbdc6;font-weight:500}
+#courseList span,#checks span{margin-left:auto;font-size:.88em}
+#courseList .done i,#courseList .done span{color:var(--acid)}
+#courseList svg{width:1.16em;color:#91a1ac}
+#courseList button.current svg{color:#ff8051}
+#classroom[aria-busy=true] button,#classroom[aria-busy=true] input{pointer-events:none}
+.schoolBottom{gap:3cqw;padding:1.4cqh var(--side) 0;border-top:1px solid #ffffff21;flex-wrap:wrap}
+#classError{width:100%;color:#ffab83;line-height:1.5}
+#classroom .schoolBottom button{flex:1;margin:0;white-space:nowrap;min-height:48px;height:6.6cqh;font-size:1.16em}
+#classroom .schoolBottom #studyAgain{flex:0 0 34%;font-size:1.02em;border:1px solid var(--edge);background:#ffffff08}
+#practice:disabled{background:#21313d;color:#b6c4cc;cursor:default}
+#traceBox{background:#0a141e;border-block:1px solid #a4d5ec3d;margin-top:1.38cqh;padding:.97cqh 0 .81cqh}
+#traceKey{color:#9caeb9;font-size:.86em;gap:1em;padding:0 2.65cqw}
+#traceKey span{display:flex;align-items:center;gap:.44em;color:var(--study)}
+#traceKey span:before{content:'';height:3px;width:1.47em;background:currentColor}
+#traceKey #traceLegend{color:#ff9957}
+#traceKey small{margin-left:auto;font-size:.94em}
+#schoolBody #studyMap{touch-action:none;display:block;width:100%;height:min(31.82cqw,15cqh);cursor:ew-resize}
+.scrubRow{gap:2.6cqw;padding-right:2.8cqw}
+#tracePlay{width:42px;height:36px;flex:none;color:#fff;font-size:1.06em}
+#schoolBody #traceSeek{margin:0;flex:1;min-width:0;cursor:ew-resize;accent-color:var(--study);touch-action:none;height:30px}
+#traceDistance{font-size:.89em;font-variant-numeric:tabular-nums;min-width:4.55em;text-align:right}
+#traceHint,#telemetry{text-align:center;font-size:.94em;font-weight:700;line-height:1.51;color:var(--study);font-variant-numeric:tabular-nums}
+#telemetry{margin-top:.77cqh;color:#e3e8ec;font-size:.89em}
+#classroom p{line-height:1.62;margin:1.25cqh 0;color:#d7e0e5}
+#lessonControl,#choices{gap:2cqw}
+#lessonControl button,#choices button{background:#ffffff09;border:1px solid #ffffff2b;border-radius:3px;min-height:44px;padding:.59em .4em;flex:1;font-size:1em}
+#lessonControl button[aria-pressed=true]{color:#ff906d;background:#ff5b2d1a;border-color:#ff663b99;box-shadow:inset 0 -2px var(--orange)}
+#question{font-weight:800;margin:1.55cqh 0 .94cqh;line-height:1.45}
+#choices{align-items:stretch}
+#choices button{font-size:.95em}
+#choices .correct{color:var(--acid);border-color:#deff6799;background:#c9fd4021}
+#choices .wrong{color:#ff9469;border-color:#ff89539c}
+#classroom #drillAction{color:#f4f6f7;border-left:3px solid #65e1eb99;padding-left:.81em}
+#classroom #answer{font-size:.94em;color:#ffc493}
+#classroom #answer.correct{color:#c3e69e}
+#schoolBody details{border-block:1px solid #cde6f326;color:#c0dce3;font-size:.93em;line-height:1.53}
+#schoolBody summary{cursor:pointer;padding:.76em .36em;min-height:43px;line-height:1.6;font-weight:700;color:var(--study)}
+#schoolBody summary::marker{color:var(--orange)}
+#schoolBody details[open]{padding-bottom:.86em}
+#schoolBody details[open] summary{padding-bottom:.22em}
+#schoolBody details p{margin:.27em .35em .66em}
+#gripLab{margin:0 0 1.18cqh}
+#gripDemo{display:grid;grid-template-columns:44% 53%;align-items:center;gap:3%;background:#0c1a25;padding:.62em .6em .62em .1em}
+#gripDemo svg{width:100%;height:auto;aspect-ratio:140/146;font-weight:700;font-size:13px;fill:#b6cbd2}
+#gripDemo label{display:block;margin-top:.6em;font-weight:700;color:#ffae7d}
+#gripRoad{display:flex;gap:3px}
+#gripRoad button{flex:1;min-height:40px;border-radius:3px;font-size:.96em;color:#a7b9c4;background:#ffffff0b}
+#gripRoad [aria-pressed=true]{background:#ff632c25;color:#ff966d;box-shadow:inset 0 -2px var(--orange)}
+#gripLab small{display:block;color:#a5b7c1;margin:.68em .36em 0;font-size:.92em}
+#schoolBody #gripBrake{width:96%;margin:0;touch-action:none;accent-color:var(--orange);height:38px}
+#gripLeft{display:block;min-height:2.94em;color:#ffad7f}
+#gripLeft.ok{color:var(--acid)}
+#inputHistory{margin:.72cqh 0 0}
+#pedalGraph{display:block;width:100%;height:min(9cqw,4.6cqh)}
+#inputHistory>div{display:flex;margin:.23em 5% 0;gap:1em;align-items:center;color:#afbec8;font-size:.84em}
+#inputHistory small{color:#c8ee55;font-size:1em}
+#inputHistory small:nth-child(2){color:#ff9062}
+#inputHistory small:nth-child(3){color:#ca9cff}
+#inputHistory span{margin-left:auto;font-variant-numeric:tabular-nums}
+#ggReview{margin-top:.8cqh}
+#ggPanel{display:grid;grid-template-columns:47% 1fr;gap:3%;align-items:center;background:#0c1a25;padding:.33em}
+#ggPanel svg{display:block;width:100%;height:auto;max-height:23cqh;aspect-ratio:1;font-weight:700;font-size:14px;fill:#b6cbd2;text-anchor:middle}
+#ggPanel b{display:block;font-variant-numeric:tabular-nums;line-height:1.6;color:#ff996c}
+#ggPanel #ggSide{color:var(--study)}
+#schoolBody #ggRead{margin:.5em 0 0;color:#e1ebee;font-size:.96em}
+#ggSteps{display:flex;gap:4px;margin:.52em 0}
+#ggSteps button{min-width:0;min-height:44px;flex:1;border:1px solid #dee7ff24;border-radius:3px;font-size:1em;background:#ffffff0a}
+#ggSteps button[aria-pressed=true]{border-color:var(--study);color:var(--study);background:#54d2e115}
+#ggReview small{display:block;color:#adbec7;font-size:.93em}
+#debrief.chart #checks,#debrief.chart #feedback,#debrief.chart #progressHint{display:none}
+#turnList{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:.68em 0 .87em}
+#turnList button{flex-direction:column;min-height:45px;border:1px solid #dee7ff24;border-radius:3px;font-size:.87em;background:#fff1;color:#ffa67d}
+#turnList button.correct{color:#d3ea8f}
+#turnList button[aria-pressed=true]{border-color:#66edf7;background:#23677352}
+#turnList small{font-size:.91em;font-weight:700;color:#c9d5df}
+#turnSpeed{font-size:.96em;display:block;text-align:center;margin-bottom:.62em;color:white}
+#focusDrill{width:100%;min-height:44px;font-size:1em;color:var(--study);background:#55bfd514}
+#debrief.explore #checks,#debrief.explore #feedback,#debrief.explore #progressHint{display:none}
+#cornerReview{margin-top:1.21cqh}
+#checks{margin-top:1.1cqh}
+#checks button{min-height:max(46px,5.74cqh);gap:1.92cqw;padding:.64cqh 1.6cqw}
+#checks button[aria-pressed=true]{background:#ffffff10;box-shadow:inset 3px 0 #9aafb9}
+#checks i{font-size:1.04em}
+#checks span{font-weight:500;color:#bccbd2;white-space:nowrap}
+#checks b{color:#ff9d72;font-size:.94em}
+#checks .correct b{color:var(--acid)}
+#classroom #feedback{margin:1.5cqh 0 .98cqh;padding-left:1em;border-left:3px solid var(--orange);color:white}
+#classroom #progressHint{color:#9dabb3;font-size:.87em}
+#screen[data-drill] #lessonTitle,#screen[data-drill] #lessonText{white-space:normal;text-wrap:pretty}
+#screen[data-drill] #pace{font-size:min(3.84cqw,1.94cqh)}
+#screen[data-drill] #lessonTitle{font-size:min(3.55cqw,2.02cqh)}
+#screen[data-drill] #lessonText{font-size:min(3.04cqw,1.76cqh)}
+@media(max-height:680px){
+ #turnList{grid-template-columns:repeat(5,1fr)}
+ #classroom{--side:4.6cqw}
+ #classroom p{line-height:1.5}
+ #classroom .schoolBottom button{min-height:44px}
+ #schoolBody{padding-top:1.36cqh}
+}
+
 </style>
 </head>
 <body>
@@ -446,7 +608,13 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
     <div class="brand"><svg viewBox="0 0 42 26"><path d="M0 25 18 1h9L9 25zm14 0L32 1l10 24h-10l-3-9-6 9z"/></svg>RIDGE RUSH <b>RALLY</b></div>
     <div id="timebox"><span id="timer">00:00.00</span><small id="left"></small><span id="liveGoal" hidden></span></div>
     <div class="header-btns">
+      <button id="schoolOpen" aria-label="拉力课堂" aria-haspopup="dialog">
+        <svg viewBox="0 0 26 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m1 9 12-6 12 6-12 6zM5 11v6q8 6 16 0v-6M24 10v8"/></g></svg>课堂
+      </button>
       <button id="guide" aria-label="游戏设置与驾驶说明" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m9.87 2-.6 2.47-1.9 1.11-2.45-.71-2.15 3.72 1.84 1.77v3.28l-1.84 1.77 2.15 3.72 2.45-.71 1.9 1.11.6 2.47h4.26l.6-2.47 1.9-1.11 2.45.71 2.15-3.72-1.84-1.77v-3.28l1.84-1.77-2.15-3.72-2.45.71-1.9-1.11L14.13 2Z"/><circle cx="12" cy="12" r="3.18"/></g></svg></button>
+      <button id="cycleView" aria-label="切换视角" aria-keyshortcuts="C V">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><path d="M2 7.5h5L9.2 4h5.6L17 7.5h5V20H2Z"/><circle cx="12" cy="13" r="4"/></g></svg>
+      </button>
       <button id="sound" aria-label="关闭声音"></button>
       <button id="pause" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
     </div>
@@ -515,6 +683,7 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
     <div id="trackbar"><i></i><b></b><b></b></div>
     <div id="pace"><svg viewBox="0 0 52 52"></svg><strong></strong><span></span></div>
     <div id="advice"></div>
+    <div id="mountNote" role="status" hidden></div>
     <aside id="lesson" hidden aria-live="polite" aria-atomic="true">
       <svg id="lessonMark" viewBox="0 0 32 32" aria-hidden="true"></svg>
       <div><b id="lessonTitle"></b><span id="lessonText"></span></div>
@@ -540,6 +709,7 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
         <div id="rpm" aria-hidden="true"><i></i></div>
         <div class="rev-row"><b id="revs">0000</b><small>RPM</small></div>
       </div>
+      <div id="assistStatus" hidden></div>
       <div id="brakeStatus" hidden>
         <svg viewBox="0 0 32 28" aria-hidden="true">
           <g stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none">
@@ -581,10 +751,142 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
       </div>
     </div>
   </section>
+  <section id="classroom" role="dialog" aria-modal="true" aria-labelledby="schoolTitle" hidden>
+    <div class="schoolTop">
+      <button id="courseBack" aria-label="课程表"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>课程表</button>
+      <span id="schoolProgress"></span>
+      <button id="schoolClose" aria-label="退出课堂"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+    </div>
+    <div id="schoolBody">
+      <div id="schoolTag"></div>
+      <h2 id="schoolTitle" tabindex="-1"></h2>
+      <div id="studyMeta"></div>
+      <div id="courseList"></div>
+      <div id="studyPlan">
+        <div id="traceBox">
+          <div id="traceKey"><span>参考路线</span><span id="traceLegend" hidden>本次走线</span><small>横向放大示意</small></div>
+          <canvas id="studyMap" width="960" height="344" aria-label="训练路线示意与走线回放"></canvas>
+          <div class="scrubRow">
+            <button id="tracePlay" aria-label="播放示范"></button>
+            <input id="traceSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="拖动查看练习位置">
+            <b id="traceDistance"></b>
+          </div>
+          <div id="traceHint"></div>
+        </div>
+        <div id="brief">
+          <p id="theory"></p>
+          <details id="gripLab" hidden>
+            <summary>动手试一试　刹多重还能转过弯？</summary>
+            <p>同一个弯需要 62 格侧向抓地力。拖动刹车滑杆，让青色横线抵达白点，再换碎石试一遍。</p>
+            <div id="gripDemo">
+              <svg viewBox="0 0 140 146" aria-label="制动与转向的抓地力分配示意">
+                <path d="M19 18H123A104 104 0 0 1 19 122Z" fill="#ffffff06" stroke="#accee457" stroke-dasharray="4 4"/>
+                <path id="gripArc" fill="#69e5ff15" stroke="#69e5ff77" stroke-width="2"/>
+                <path d="M83.48 19V126" fill="none" stroke="#b6c0c7" stroke-dasharray="2 4"/>
+                <text x="65" y="13">转向 →</text><text x="2" y="66">刹</text><text x="2" y="81">车</text>
+                <path id="gripLong" stroke="#ff975e" stroke-width="4"/>
+                <path id="gripSide" stroke="#62e9f4" stroke-width="4"/>
+                <circle id="gripGoal" cx="83.48" r="4.4" fill="#fff"/>
+                <circle id="gripEnd" r="3.7" fill="#62e9f4"/>
+              </svg>
+              <div>
+                <div id="gripRoad"><button data-grip="1">柏油</button><button data-grip=".8">碎石</button></div>
+                <label for="gripBrake">制动占用 <b id="gripUsed"></b></label>
+                <input id="gripBrake" type="range" min="0" max="100" value="90">
+                <output id="gripLeft" for="gripBrake"></output>
+              </div>
+            </div>
+            <small>简化示意。柏油有 100 格，碎石有 80 格。游戏中路况、坡度和车轮载荷还会改变可用抓地力。</small>
+          </details>
+          <div id="lessonControl"><button data-hands="single">单手</button><button data-hands="dual">双手</button></div>
+          <p id="drillAction"></p>
+          <details id="standards"><summary id="targetList"></summary><p id="targetInfo"></p></details>
+          <div id="question"></div>
+          <div id="choices"><button></button><button></button></div>
+          <p id="answer" role="status"></p>
+        </div>
+        <div id="debrief" hidden>
+          <div id="telemetry"></div>
+          <div id="inputHistory">
+            <canvas id="pedalGraph" width="960" height="98" aria-label="本次练习沿路程的油门与制动变化"></canvas>
+            <div><small>油门</small><small>脚刹</small><small>手刹</small><span id="gripReading"></span></div>
+          </div>
+          <details id="ggReview" hidden>
+            <summary>过弯受力　对照刹车与转向</summary>
+            <div id="ggPanel">
+              <svg viewBox="0 0 184 184" role="img" aria-label="横向与纵向加速度轨迹">
+                <circle cx="92" cy="92" r="49" fill="#65c6df0a" stroke="#9bbac984" stroke-dasharray="4 4"/>
+                <path d="M16 92H168M92 18V166" stroke="#acc8d056"/>
+                <text x="92" y="13">加速</text><text x="92" y="181">减速</text>
+                <text x="8" y="97">左</text><text x="176" y="97">右</text>
+                <polyline id="ggTail" fill="none" stroke="#ddff59a8" stroke-width="3.1" stroke-linejoin="round"/>
+                <path id="ggAx" stroke="#ff9062" stroke-width="3"/>
+                <path id="ggAy" stroke="#6cdbff" stroke-width="3"/>
+                <circle id="ggPoint" r="5.4" stroke="#0b1820" stroke-width="1.3" fill="#e6ff60"/>
+              </svg>
+              <div>
+                <b id="ggLong"></b><b id="ggSide"></b>
+                <p id="ggRead"></p>
+              </div>
+            </div>
+            <div id="ggSteps"><button>重刹</button><button>入弯</button><button>弯心</button><button>出弯</button></div>
+            <small>黄线是过去 1 秒的轨迹。虚线圈是 1 g 刻度，实际抓地极限会随路面和载荷改变。</small>
+          </details>
+          <div id="checks"></div>
+          <p id="feedback"></p>
+          <details id="cornerReview" hidden>
+            <summary>逐弯复盘　查看 11 个弯的速度和走线</summary>
+            <div id="turnList"></div>
+            <b id="turnSpeed"></b>
+            <p id="turnTip"></p>
+            <button id="focusDrill"></button>
+          </details>
+          <p id="progressHint"></p>
+        </div>
+      </div>
+    </div>
+    <div class="schoolBottom"><span id="classError" role="alert" hidden></span>
+      <button id="studyAgain" hidden>再练一次</button>
+      <button id="practice" class="primary"></button>
+    </div>
+  </section>
   <section id="info" hidden role="dialog" aria-modal="true" aria-labelledby="infoHeading">
     <div class="panel guide-panel">
       <div class="rowHeading"><h3 id="infoHeading"></h3><button id="closeInfo" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
       <div id="howTo">
+        <section class="preferences">
+          <div class="qualityLabel">驾驶视角<small id="cameraHint"></small></div>
+          <div class="tuning" id="cameraChoice" role="group" aria-label="驾驶视角">
+            <button data-camera="chase">跟车</button><button data-camera="far">远景</button>
+            <button data-camera="cockpit">座舱</button><button data-camera="dash">前移</button>
+            <button data-camera="hood">机盖</button><button data-camera="bumper">前杠</button>
+          </div>
+          <button id="compareViews" role="switch" aria-checked="false" aria-describedby="compareHint">车内对比<span aria-hidden="true"></span></button>
+          <p id="compareHint">点相机或按 C 切换视角。开启对比后只切换「座舱」和不带方向盘的「前移」。按 V 也能直接对比。</p>
+        </section>
+        <section class="preferences two" id="driverAids">
+          <button id="absSwitch" role="switch" aria-checked="true" aria-describedby="absHint">ABS 防抱死<span aria-hidden="true"></span></button>
+          <p id="absHint">重刹时调节各轮压力，保留转向。手刹仍可锁住后轮。</p>
+          <div class="qualityLabel">ESP 车身稳定<small>双手模式</small></div>
+          <div class="tuning" role="group" aria-label="ESP 车身稳定" aria-describedby="espHint">
+            <button data-esp="standard">标准</button><button data-esp="sport">运动</button><button data-esp="off">关闭</button>
+          </div>
+          <p id="espHint"></p>
+        </section>
+        <section class="preferences" id="feelSettings">
+          <div class="qualityLabel">驾驶触感<small id="vibrationDevice"></small></div>
+          <div id="vibrationChoice" class="tuning" role="group" aria-label="振动强度" aria-describedby="vibrationHint">
+            <button data-feel="off">关闭</button><button data-feel="light">轻柔</button>
+            <button data-feel="standard">标准</button><button data-feel="strong">强劲</button>
+          </div>
+          <div id="tryFeel" role="group" aria-label="试振">
+            <span>路面</span><button data-pulse="wet">湿路</button><button data-pulse="sand">浮沙</button>
+            <button data-pulse="road">碎石</button><button data-pulse="stone">石板</button>
+            <span>操控</span><button data-pulse="turn">转向</button><button data-pulse="brake">脚刹</button>
+            <button data-pulse="abs">ABS</button><button data-pulse="hand">手刹</button>
+          </div>
+          <p id="vibrationHint" role="status"></p>
+        </section>
         <section class="preferences">
           <div class="qualityLabel">画质<small id="qualityHint"></small></div>
           <div id="qualityChoice" role="group" aria-label="渲染画质">
@@ -652,6 +954,7 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
       <button class="primary" id="advanceStage" hidden></button>
       <button class="primary" id="retry">重新挑战</button>
       <button id="home">返回选车</button>
+      <button id="backToSchool" hidden>回到课程表</button>
     </div>
   </section>
   <div id="loading">
@@ -671,7 +974,7 @@ h3{margin:1.5cqh 0 3cqh;font-size:min(8cqw,4.5cqh)}
     document.getElementById('reload').hidden=false;
   },true);
 </script>
-<script>globalThis.rallyManifest={"files":{"alder":["alder.c24dfcac2bd0.js",4721159],"narrows":["narrows.005a56ba041f.js",2668031],"summit":["summit.9ad346a7d053.js",1094826],"island":["island.d581ac32a59a.js",1061087],"groves":["groves.366c552ca376.js",281760],"crags":["crags.24d82de1b717.js",906630],"sealed":["sealed.0014ec116453.js",943837],"ridges":["ridges.df6ca00de184.js",360462],"global":["global.9ff1a6ccbd3b.js",2627009],"forest":["forest.5f527f9e0253.js",501353],"canyon":["canyon.a14e1c80336b.js",823207],"cloud":["cloud.2130d5c19dbf.js",373324],"coast":["coast.02a566ae32ec.js",507598],"brixton":["brixton.419ffd6e8cd7.js",108499],"fiorano":["fiorano.2e144e1ff6a5.js",100127],"vektor":["vektor.6e10946737ff.js",120446],"strada":["strada.7de5ca8a17f9.js",109458],"falke":["falke.b31b503b3132.js",120149],"grid":["grid.8999b04721e9.js",122209],"voice":["voice.efebf12b13d4.js",1112771],"posters":["posters.a01a9403a070.js",490778],"music":["music.9b657e0fff30.mp3",1281120]},"garage":["forest","canyon","cloud","coast"],"hd":[["alder","groves","sealed","global"],["canyon","narrows","ridges","global"],["summit","crags","sealed","ridges","global"],["island","groves","crags","sealed","ridges","global"]],"routes":["alder","canyon","cloud","academy","costa","alder-night"],"cars":[["brixton","mini64","12f"],["fiorano","fulvia70","v4"],["vektor","polo18","t4"],["strada","rally037","mr"],["falke","falke85","s5"]],"stageIds":["alder-1","narrows-1","cloud-1","academy-2","costa-1","alder-night-1"],"regions":[0,1,2,0,3,0],"entry":["rally.3847ab286699.js",1042920],"build":"0.9.0"};(()=>{function e(){const e=new URL("./",location.href),t=t=>new URL(t,e).href,n="ridge-rush:assets:v1:"+e.pathname;let a;function r(){return a??=async function(){try{const e=await caches.open(n),a=t("__storage__");if(await e.match(a)||await e.put(a,new Response("1")),await e.match(a))return e}catch{}const e=await new Promise(((e,t)=>{const a=indexedDB.open(n,1);a.onupgradeneeded=()=>a.result.createObjectStore("assets"),a.onsuccess=()=>e(a.result),a.onerror=()=>t(a.error),a.onblocked=()=>t(Error("Storage unavailable"))}));e.onversionchange=()=>{e.close(),a=null},e.onclose=()=>{a=null};const r=(t,n)=>new Promise(((a,r)=>{const o=e.transaction("assets",t),s=n(o.objectStore("assets"));o.oncomplete=()=>a(s.result),o.onabort=()=>r(o.error||Error("Storage unavailable"))}));return{keys:async()=>(await r("readonly",(e=>e.getAllKeys()))).map((e=>({url:e}))),delete:e=>r("readwrite",(t=>t.delete(e))),async match(e){const t=await r("readonly",(t=>t.get(e)));return t&&new Response(t.bytes,{headers:t.headers})},async put(e,t){const n=await t.arrayBuffer(),a=Array.from(t.headers);return r("readwrite",(t=>t.put({bytes:n,headers:a},e)))}}}().catch((e=>{throw a=null,e}))}return{url:t,list:async function(){const t=await(await r()).keys();return new Set(t.map((t=>t.url.slice(e.href.length))).filter((e=>"__storage__"!==e)))},match:async function(e){return(await r()).match(t(e))},remove:async function(e){return(await r()).delete(t(e))},verify:async function(e,t,n,a=e.split(".")[1]){if(t.byteLength!==n)throw Error("Incomplete "+e);const r=new Uint8Array(await crypto.subtle.digest("SHA-256",t));if(Array.from(r.subarray(0,6),(e=>e.toString(16).padStart(2,"0"))).join("")!==a)throw Error("Unexpected version of "+e)},put:async function(e,n,a){const o={"Content-Type":a,"Content-Length":String(n.byteLength)};"audio/mpeg"===a&&(o["Accept-Ranges"]="bytes"),await(await r()).put(t(e),new Response(n,{headers:o}))}}}(()=>{"use strict";const e=[["canyon",100,"fulvia70",[[77,72],[76,71],[73,68],[74,70],[72,66]]],["alder",185,"polo18",[[146,135],[144,133],[139,128],[143,133],[138,125]]],["cloud",238,"rally037",[[195,178],[192,175],[187,169],[190,174],[186,164]]],["costa",268,"falke85",[[223,202],[220,199],[214,191],[219,198],[213,187]]]],t=["alder-night",185,null,[[147,138],[145,136],[140,131],[144,136],[139,128]]],n=e=>Math.floor(100*e+1e-6);globalThis.makeRallyCareer=function(a,r,o,s){const i=e=>a.findIndex((t=>t.slug===e)),c=e=>r.findIndex((t=>t.id===e)),l=[c("mini64"),...e.map((e=>c(e[2])))];function d([e,t,n,a]){const r=[];return l.forEach(((e,n)=>r[e]=[t,...a[n]])),{index:i(e),bronze:t,goals:r,prize:n?c(n):void 0}}const u=e.map(d),f=d(t),h=[i("academy"),...u.map((e=>e.index))],g=i("alder"),m=h.indexOf(g);if(h.splice(m+1,0,f.index),h.includes(-1)||l.includes(-1)||new Set(h).size!==a.length||new Set(l).size!==r.length)throw Error("Incomplete career catalogue");const w=new Map,y=a.map(((e,t)=>{const n=t===f.index,a=n?m:u.findIndex((e=>e.index===t));return{...n?f:u[a],round:a,optional:n,previous:u[a-1]?.index,next:a<0?void 0:u[n?a:a+1]?.index,bonus:t===g?f.index:void 0,rank:0,best:0}})),p=(e,t)=>y[e].goals?.[t],b=(e,t)=>"v5."+a[e].id+"."+r[t].id,v=e=>Number.isFinite(e)&&e>0&&n(e)>0;function S(e,t){const n=b(e,t),a=w.get(n),r=Number(o(n));return v(r)?Math.min(r,a??1/0):a||0}function x(e,t,a){if(!v(a))return 0;let r=0;for(const o of p(e,t)||[])n(a)<=100*o&&r++;return r}let E=0;function M(){for(const[e,t]of y.entries()){t.best=t.rank=0;for(const n of l){const a=S(e,n),r=x(e,n,a);a&&(r>t.rank||r===t.rank&&(!t.best||a<t.best))&&(t.rank=r,t.best=a)}}for(E=0;E<u.length&&y[u[E].index].rank;)E++}const k=e=>!!y[e]&&y[e].round<=E,T=e=>l.includes(e)&&l.indexOf(e)<=E,P=(e,t)=>k(e)&&T(t),L=()=>u[Math.min(u.length-1,E)].index;return M(),{routes:y,tour:h,garage:l,entry:function(e){const t=e.get("car")?.toLowerCase(),n=r.findIndex((e=>e.id===t||e.code===t)),a=i(e.get("stage")),s=a>=0?a:i(o("stage")),c=Number(o("forest.car")),d=k(s)?s:L();return{si:d,ci:n>=0?n:T(c)?c:l[0],linkedStage:a,linkedCar:n,redirect:s>=0&&s!==d?s:-1}},refresh:M,best:S,targets:p,medal:x,finish:function(e,t,a){if(!P(e,t)||!v(a))throw Error("Invalid stage result");const r=b(e,t),o=S(e,t),i=!o||a<o,c=x(e,t,a),l=E;let d=!0;i&&(w.set(r,a),d=s(r,a),M());const f=u.slice(l,E).map((e=>e.prize)),h=p(e,t)?.[c];return{rank:c,won:i,persisted:d,unlocked:f,previous:o,best:S(e,t),gap:h?(n(a)-100*h)/100:0}},carStage:e=>u.find((t=>t.prize===e))?.index,stageOpen:k,carOpen:T,canStart:P,frontier:L,get completed(){return E},get total(){return u.length}}}})(),(()=>{"use strict";const t=globalThis.rallyManifest,n="file:"===location.protocol,a=document.getElementById("loading"),r=a.querySelector("p"),o=a.querySelector(".loading-line"),s=new Map,i=new Map,c=new Map,l=new Set,d={},u=t&&!n&&isSecureContext?e():null,f=new Map,h=new Map,g=new Set,m=new Set,w=new Set,y=u?u.list().then((e=>{for(const t of e)m.add(t);return!0})).catch((()=>!1)):Promise.resolve(!1);let p=()=>{};const b=t?"./"+t.files.music[0]:"./menu.mp3";let v,S;function x(e,t){document.getElementById("reload").hidden&&(r.textContent!==e&&(r.textContent=e),null==t?o.style.removeProperty("--loaded"):o.style.setProperty("--loaded",Math.max(.01,Math.min(1,t))))}function E(e,t){c.set(e,t);for(const n of l)n()}async function M(e,n){const[a,r]=t.files[e];c.delete(e);const o="./"+a;g.add(e),E(e,0);const s=new AbortController;let i;const l=()=>{clearTimeout(i),i=setTimeout((()=>s.abort()),2e4)};l();try{const i=await fetch(o,{signal:s.signal,priority:n,cache:w.has(e)?"reload":"force-cache",headers:u?{"X-Rally-Stream":"1"}:void 0});if(200!==i.status)throw Error(a+" HTTP "+i.status);let c;if(i.body?.getReader){const t=i.body.getReader();c=new Uint8Array(r);let n=0;for(;;){const{done:a,value:r}=await t.read();if(a)break;l(),c.set(r,n),n+=r.length,E(e,n)}if(n!==r)throw Error("Incomplete "+a)}else c=new Uint8Array(await i.arrayBuffer());if(c.length!==r)throw Error("Incomplete "+a);return u&&await y&&(await u.verify(a,c,r),function(e,n){const[a]=t.files[e],r=u.put(a,n,"music"===e?"audio/mpeg":"text/javascript; charset=utf-8").then((()=>{m.add(a),p()})).catch((()=>{})).finally((()=>h.delete(e)));h.set(e,r)}(e,c)),w.delete(e),c}catch(d){throw w.add(e),d}finally{clearTimeout(i),g.delete(e)}}function k(e,t){return f.has(e)||f.set(e,M(e,t).finally((()=>f.delete(e)))),f.get(e)}function T(e,t){const n=(new TextDecoder).decode(t),a="globalThis.rrPiece("+JSON.stringify(e)+",";if(!n.startsWith(a)||!n.endsWith(");"))throw Error("Invalid "+e);return JSON.parse(n.slice(a.length,-2))}function P(e,a="high"){if(s.has(e))return Promise.resolve(s.get(e));if(i.has(e))return i.get(e);const r=async function(e,a){const[r,o]=t.files[e];if(n){await new Promise(((e,t)=>{const n=document.createElement("script");n.onload=()=>{n.remove(),e()},n.onerror=()=>{n.remove(),t(Error("Missing "+r))},n.src="./"+r,document.head.appendChild(n)}));const t=d[e];if(delete d[e],!t)throw Error("Invalid "+r);return t}if(u&&await y&&(h.has(e)&&await h.get(e),m.has(r))){try{const t=await u.match(r);if(t){const n=await t.arrayBuffer();return await u.verify(r,n,o),T(e,n)}}catch{}m.delete(r),w.add(e),await u.remove(r).catch((()=>{}))}return T(e,await k(e,a))}(e,a).then((n=>(s.set(e,n),E(e,t.files[e][1]),n))).finally((()=>i.delete(e)));return i.set(e,r),r}async function L(e,n,a){const r=()=>{const r=e.reduce(((e,n)=>e+t.files[n][1]),0),o=e.reduce(((e,t)=>e+(c.get(t)||0)),0)/r,s=Math.min(99,Math.floor(100*o)),i=e.some((e=>g.has(e)));"function"!=typeof a?o<1&&x(i?"正在下载资源 · "+n+" "+s+"%":"正在加载"+n+"…",i?o:null):a(i?o:1)};a&&(l.add(r),r());try{return await Promise.all(e.map((e=>P(e,a?"high":"low"))))}finally{l.delete(r)}}function I(e){return!t||t.hd[e].every((e=>s.has(e)))}if(y.then((async e=>{if(!e||!m.has(t.files.music[0]))return;const n=await u.match(t.files.music[0]);if(n){const e=await n.arrayBuffer();e.byteLength===t.files.music[1]&&(v=URL.createObjectURL(new Blob([e],{type:"audio/mpeg"})))}})).catch((()=>{})),globalThis.rrPiece=(e,t)=>{d[e]=t},t){document.addEventListener("DOMContentLoaded",(()=>{try{!function(){if(!u||!navigator.serviceWorker)return;const e=document.getElementById("offline"),n=e.querySelector("small"),a=!0===navigator.standalone||matchMedia("(display-mode: standalone)").matches,r=navigator.serviceWorker,o=Object.entries(t.files),s=t.entry[0],c="index.html?rr="+t.build,l=o.reduce(((e,[,[,t]])=>e+t),0);let d=a&&!navigator.connection?.saveData;const f=()=>r.controller?.scriptURL===u.url("sw.js");let g,w=!1,b=!1,v="",S=0,x=!1;const E=()=>o.filter((([,e])=>!m.has(e[0]))),M=()=>{const a=E().reduce(((e,[,[,t]])=>e+t),0),r=!a&&w&&!x,o=x?"新版已就绪 · 下次启动生效":r?"已就绪 · "+t.routes.length+" 条赛道":v||(w?b||d?"正在保存 "+Math.floor(100*(1-a/l))+"%":"保存全部 · "+Math.ceil(a/1e6)+" MB":"正在检查…");o!==n.textContent&&(n.textContent=o),e.disabled=x||r||!v&&(!w||b||d),e.classList.toggle("saved",r)};async function T(){const e=await u.list();m.clear();for(const t of e)m.add(t);if(w=e.has(c)&&e.has(s)&&f(),e.has("__versions__")&&f()){const n=await((await u.match("__versions__"))?.json());x=!!n?.build&&n.build!==t.build&&e.has(c)}M()}async function P(){if(w&&!b&&d&&!document.hidden&&!x){b=!0,v="",M();try{const e=E().sort(((e,t)=>e[1][1]-t[1][1]));for(const[t,[n]]of e){if(document.hidden||x)break;if(i.has(t)&&await i.get(t),h.has(t)&&await h.get(t),!m.has(n)&&(await k(t,"low"),await h.get(t),!m.has(n)))throw Error("Storage full")}await T()}catch(e){v="Storage full"===e.message?"存储空间不足 · 重试":"保存中断 · 重试"}finally{b=!1,M()}}}function L(e){clearTimeout(g),g=setTimeout(P,e)}async function I(){if(!document.hidden)try{if(!(await y))return;e.hidden=!1,v="",p=M,M();const t=Date.now();if(f())t-S>18e5&&navigator.onLine&&r.getRegistration("./").then((e=>e?.update())).catch((()=>{}));else{const e=(await r.register("./sw.js",{scope:"./",updateViaCache:"none"})).installing;e&&await new Promise(((t,n)=>{function a(){["activated","redundant"].includes(e.state)&&(e.removeEventListener("statechange",a),"redundant"===e.state?n(Error("Installation failed")):t())}e.addEventListener("statechange",a),a()}))}S=t,await T(),w?L(1200):f()&&(v="离线资源待更新 · 重试"),M()}catch{v="离线资源不可用 · 重试",M()}}e.onclick=()=>{d=!0,v="",M(),w?L(0):I()},a&&navigator.storage?.persist&&navigator.storage.persisted&&navigator.storage.persisted().then((e=>e||navigator.storage.persist())).catch((()=>{})),r.addEventListener("controllerchange",(()=>{T().then((()=>L(1200))).catch((()=>{}))})),window.addEventListener("online",I),document.addEventListener("visibilitychange",I),I()}()}catch{}}),{once:!0});const e=new URLSearchParams(location.search),n=makeRallyCareer(t.routes.map(((e,n)=>({slug:e,id:t.stageIds[n]}))),t.cars.map((([,e,t])=>({id:e,code:t}))),(e=>{try{return localStorage.getItem("rrr1."+e)}catch{return null}})),{si:a,ci:r}=n.entry(e);globalThis.rallyPanels=[];const o=t.cars[Math.min(t.cars.length-1,Math.max(r,0))][0],s=t.garage[t.regions[a]??1],d=t.files[s][1]+t.files[o][1];let f=-100;const w=()=>{if(!g.has(s)&&!g.has(o))return;const e=(c.get(s)||0)+(c.get(o)||0),t=performance.now();if(t-f<75&&e<d)return;f=t;const n=e/d;n<1?x("正在下载资源 · 赛段与赛车 "+Math.floor(100*n)+"%",n):x("正在加载游戏程序…")};l.add(w),Promise.all([P(s),P(o)]).finally((()=>l.delete(w))).then((()=>P("grid"))).catch((()=>{}))}globalThis.rallyStream={status:x,fail:function(e){a.hidden=!1,x(n?"游戏文件不完整。请解压全部文件再打开。":"资源下载中断，请检查网络后重新加载。"),document.getElementById("reload").hidden=!1,console.warn("Resource unavailable",e?.message)},grid:async function(){if(!t)return;const[e]=await L(["grid"],"起跑口令",!0);globalThis.rallyVoice=e},voice:function(){return t?S??=P("voice","high").then((e=>{Object.assign(globalThis.rallyVoice.clips,e),globalThis.rallyAudio?.loadNotes()})).catch((e=>{throw S=null,e})):Promise.resolve()},posters:async function(){t&&!globalThis.stagePosters&&(globalThis.stagePosters=await P("posters","low"))},detailed:I,surfaces:async function(e,n=!1,a=!0){if(!t)return globalThis.RallyArt;const r=n||I(e),o=r?t.hd[e]:[t.garage[e]],s=await L(o,r?"赛道材质":"赛段与车库",a);return Object.assign({},...s)},car:async function(e,n=!0){if(!t||globalThis.rallyPanels[e])return;const[a]=await L([t.cars[e][0]],"赛车",n);globalThis.rallyPanels[e]=a},detailProgress:function(e){const n=t.hd[e];let a=0,r=0;for(const o of n)a+=t.files[o][1],r+=c.get(o)||0;return n.some((e=>g.has(e)))?Math.min(1,r/a):1},onDisk:function(e){return!!u&&t.hd[e].every((e=>m.has(t.files[e][0])))},music:b,get musicSource(){return v||b},packed:!!t}})()})();</script>
-<script src="./rally.3847ab286699.js"></script>
+<script>globalThis.rallyManifest={"files":{"alder":["alder.c24dfcac2bd0.js",4721159],"narrows":["narrows.005a56ba041f.js",2668031],"summit":["summit.9ad346a7d053.js",1094826],"island":["island.d581ac32a59a.js",1061087],"groves":["groves.366c552ca376.js",281760],"crags":["crags.24d82de1b717.js",906630],"sealed":["sealed.0014ec116453.js",943837],"ridges":["ridges.df6ca00de184.js",360462],"global":["global.9ff1a6ccbd3b.js",2627009],"forest":["forest.5f527f9e0253.js",501353],"canyon":["canyon.a14e1c80336b.js",823207],"cloud":["cloud.2130d5c19dbf.js",373324],"coast":["coast.02a566ae32ec.js",507598],"brixton":["brixton.b8e5c14ecbc5.js",146330],"fiorano":["fiorano.dde9b63a6d95.js",138174],"vektor":["vektor.9e518f163776.js",155697],"strada":["strada.ae98fba3b192.js",146217],"falke":["falke.7017e9e29560.js",156908],"grid":["grid.8999b04721e9.js",122209],"voice":["voice.01ce4bebecfa.js",1149225],"posters":["posters.a01a9403a070.js",490778],"music":["music.9b657e0fff30.mp3",1281120]},"garage":["forest","canyon","cloud","coast"],"hd":[["alder","groves","sealed","global"],["canyon","narrows","ridges","global"],["summit","crags","sealed","ridges","global"],["island","groves","crags","sealed","ridges","global"]],"routes":["alder","canyon","cloud","academy","costa","alder-night"],"cars":[["brixton","mini64","12f"],["fiorano","fulvia70","v4"],["vektor","polo18","t4"],["strada","rally037","mr"],["falke","falke85","s5"]],"stageIds":["alder-1","narrows-1","cloud-1","academy-2","costa-1","alder-night-1"],"regions":[0,1,2,0,3,0],"entry":["rally.25037fa9d756.js",1139364],"build":"0.10.1"};(()=>{function e(){const e=new URL("./",location.href),t=t=>new URL(t,e).href,n="ridge-rush:assets:v1:"+e.pathname;let a;function r(){return a??=async function(){try{const e=await caches.open(n),a=t("__storage__");if(await e.match(a)||await e.put(a,new Response("1")),await e.match(a))return e}catch{}const e=await new Promise(((e,t)=>{const a=indexedDB.open(n,1);a.onupgradeneeded=()=>a.result.createObjectStore("assets"),a.onsuccess=()=>e(a.result),a.onerror=()=>t(a.error),a.onblocked=()=>t(Error("Storage unavailable"))}));e.onversionchange=()=>{e.close(),a=null},e.onclose=()=>{a=null};const r=(t,n)=>new Promise(((a,r)=>{const o=e.transaction("assets",t),s=n(o.objectStore("assets"));o.oncomplete=()=>a(s.result),o.onabort=()=>r(o.error||Error("Storage unavailable"))}));return{keys:async()=>(await r("readonly",(e=>e.getAllKeys()))).map((e=>({url:e}))),delete:e=>r("readwrite",(t=>t.delete(e))),async match(e){const t=await r("readonly",(t=>t.get(e)));return t&&new Response(t.bytes,{headers:t.headers})},async put(e,t){const n=await t.arrayBuffer(),a=Array.from(t.headers);return r("readwrite",(t=>t.put({bytes:n,headers:a},e)))}}}().catch((e=>{throw a=null,e}))}return{url:t,list:async function(){const t=await(await r()).keys();return new Set(t.map((t=>t.url.slice(e.href.length))).filter((e=>"__storage__"!==e)))},match:async function(e){return(await r()).match(t(e))},remove:async function(e){return(await r()).delete(t(e))},verify:async function(e,t,n,a=e.split(".")[1]){if(t.byteLength!==n)throw Error("Incomplete "+e);const r=new Uint8Array(await crypto.subtle.digest("SHA-256",t));if(Array.from(r.subarray(0,6),(e=>e.toString(16).padStart(2,"0"))).join("")!==a)throw Error("Unexpected version of "+e)},put:async function(e,n,a){const o={"Content-Type":a,"Content-Length":String(n.byteLength)};"audio/mpeg"===a&&(o["Accept-Ranges"]="bytes"),await(await r()).put(t(e),new Response(n,{headers:o}))}}}(()=>{"use strict";const e=[["canyon",100,"fulvia70",[[77,72],[76,71],[73,68],[74,70],[72,66]]],["alder",185,"polo18",[[146,135],[144,133],[139,128],[143,133],[138,125]]],["cloud",238,"rally037",[[195,178],[192,175],[187,169],[190,174],[186,164]]],["costa",268,"falke85",[[223,202],[220,199],[214,191],[219,198],[213,187]]]],t=["alder-night",185,null,[[147,138],[145,136],[140,131],[144,136],[139,128]]],n=e=>Math.floor(100*e+1e-6);globalThis.makeRallyCareer=function(a,r,o,s){const i=e=>a.findIndex((t=>t.slug===e)),c=e=>r.findIndex((t=>t.id===e)),l=[c("mini64"),...e.map((e=>c(e[2])))];function d([e,t,n,a]){const r=[];return l.forEach(((e,n)=>r[e]=[t,...a[n]])),{index:i(e),bronze:t,goals:r,prize:n?c(n):void 0}}const u=e.map(d),f=d(t),h=[i("academy"),...u.map((e=>e.index))],g=i("alder"),m=h.indexOf(g);if(h.splice(m+1,0,f.index),h.includes(-1)||l.includes(-1)||new Set(h).size!==a.length||new Set(l).size!==r.length)throw Error("Incomplete career catalogue");const w=new Map,y=a.map(((e,t)=>{const n=t===f.index,a=n?m:u.findIndex((e=>e.index===t));return{...n?f:u[a],round:a,optional:n,previous:u[a-1]?.index,next:a<0?void 0:u[n?a:a+1]?.index,bonus:t===g?f.index:void 0,rank:0,best:0}})),p=(e,t)=>y[e].goals?.[t],b=(e,t)=>"v5."+a[e].id+"."+r[t].id,v=e=>Number.isFinite(e)&&e>0&&n(e)>0;function S(e,t){const n=b(e,t),a=w.get(n),r=Number(o(n));return v(r)?Math.min(r,a??1/0):a||0}function x(e,t,a){if(!v(a))return 0;let r=0;for(const o of p(e,t)||[])n(a)<=100*o&&r++;return r}let E=0;function M(){for(const[e,t]of y.entries()){t.best=t.rank=0;for(const n of l){const a=S(e,n),r=x(e,n,a);a&&(r>t.rank||r===t.rank&&(!t.best||a<t.best))&&(t.rank=r,t.best=a)}}for(E=0;E<u.length&&y[u[E].index].rank;)E++}const k=e=>!!y[e]&&y[e].round<=E,T=e=>l.includes(e)&&l.indexOf(e)<=E,P=(e,t)=>k(e)&&T(t),L=()=>u[Math.min(u.length-1,E)].index;return M(),{routes:y,tour:h,garage:l,entry:function(e){const t=e.get("car")?.toLowerCase(),n=r.findIndex((e=>e.id===t||e.code===t)),a=i(e.get("stage")),s=a>=0?a:i(o("stage")),c=Number(o("forest.car")),d=k(s)?s:L();return{si:d,ci:n>=0?n:T(c)?c:l[0],linkedStage:a,linkedCar:n,redirect:s>=0&&s!==d?s:-1}},refresh:M,best:S,targets:p,medal:x,finish:function(e,t,a){if(!P(e,t)||!v(a))throw Error("Invalid stage result");const r=b(e,t),o=S(e,t),i=!o||a<o,c=x(e,t,a),l=E;let d=!0;i&&(w.set(r,a),d=s(r,a),M());const f=u.slice(l,E).map((e=>e.prize)),h=p(e,t)?.[c];return{rank:c,won:i,persisted:d,unlocked:f,previous:o,best:S(e,t),gap:h?(n(a)-100*h)/100:0}},carStage:e=>u.find((t=>t.prize===e))?.index,stageOpen:k,carOpen:T,canStart:P,frontier:L,get completed(){return E},get total(){return u.length}}}})(),(()=>{"use strict";const t=globalThis.rallyManifest,n="file:"===location.protocol,a=document.getElementById("loading"),r=a.querySelector("p"),o=a.querySelector(".loading-line"),s=new Map,i=new Map,c=new Map,l=new Set,d={},u=t&&!n&&isSecureContext?e():null,f=new Map,h=new Map,g=new Set,m=new Set,w=new Set,y=u?u.list().then((e=>{for(const t of e)m.add(t);return!0})).catch((()=>!1)):Promise.resolve(!1);let p=()=>{};const b=t?"./"+t.files.music[0]:"./menu.mp3";let v,S;function x(e,t){document.getElementById("reload").hidden&&(r.textContent!==e&&(r.textContent=e),null==t?o.style.removeProperty("--loaded"):o.style.setProperty("--loaded",Math.max(.01,Math.min(1,t))))}function E(e,t){c.set(e,t);for(const n of l)n()}async function M(e,n){const[a,r]=t.files[e];c.delete(e);const o="./"+a;g.add(e),E(e,0);const s=new AbortController;let i;const l=()=>{clearTimeout(i),i=setTimeout((()=>s.abort()),2e4)};l();try{const i=await fetch(o,{signal:s.signal,priority:n,cache:w.has(e)?"reload":"force-cache",headers:u?{"X-Rally-Stream":"1"}:void 0});if(200!==i.status)throw Error(a+" HTTP "+i.status);let c;if(i.body?.getReader){const t=i.body.getReader();c=new Uint8Array(r);let n=0;for(;;){const{done:a,value:r}=await t.read();if(a)break;l(),c.set(r,n),n+=r.length,E(e,n)}if(n!==r)throw Error("Incomplete "+a)}else c=new Uint8Array(await i.arrayBuffer());if(c.length!==r)throw Error("Incomplete "+a);return u&&await y&&(await u.verify(a,c,r),function(e,n){const[a]=t.files[e],r=u.put(a,n,"music"===e?"audio/mpeg":"text/javascript; charset=utf-8").then((()=>{m.add(a),p()})).catch((()=>{})).finally((()=>h.delete(e)));h.set(e,r)}(e,c)),w.delete(e),c}catch(d){throw w.add(e),d}finally{clearTimeout(i),g.delete(e)}}function k(e,t){return f.has(e)||f.set(e,M(e,t).finally((()=>f.delete(e)))),f.get(e)}function T(e,t){const n=(new TextDecoder).decode(t),a="globalThis.rrPiece("+JSON.stringify(e)+",";if(!n.startsWith(a)||!n.endsWith(");"))throw Error("Invalid "+e);return JSON.parse(n.slice(a.length,-2))}function P(e,a="high"){if(s.has(e))return Promise.resolve(s.get(e));if(i.has(e))return i.get(e);const r=async function(e,a){const[r,o]=t.files[e];if(n){await new Promise(((e,t)=>{const n=document.createElement("script");n.onload=()=>{n.remove(),e()},n.onerror=()=>{n.remove(),t(Error("Missing "+r))},n.src="./"+r,document.head.appendChild(n)}));const t=d[e];if(delete d[e],!t)throw Error("Invalid "+r);return t}if(u&&await y&&(h.has(e)&&await h.get(e),m.has(r))){try{const t=await u.match(r);if(t){const n=await t.arrayBuffer();return await u.verify(r,n,o),T(e,n)}}catch{}m.delete(r),w.add(e),await u.remove(r).catch((()=>{}))}return T(e,await k(e,a))}(e,a).then((n=>(s.set(e,n),E(e,t.files[e][1]),n))).finally((()=>i.delete(e)));return i.set(e,r),r}async function L(e,n,a){const r=()=>{const r=e.reduce(((e,n)=>e+t.files[n][1]),0),o=e.reduce(((e,t)=>e+(c.get(t)||0)),0)/r,s=Math.min(99,Math.floor(100*o)),i=e.some((e=>g.has(e)));"function"!=typeof a?o<1&&x(i?"正在下载资源 · "+n+" "+s+"%":"正在加载"+n+"…",i?o:null):a(i?o:1)};a&&(l.add(r),r());try{return await Promise.all(e.map((e=>P(e,a?"high":"low"))))}finally{l.delete(r)}}function I(e){return!t||t.hd[e].every((e=>s.has(e)))}if(y.then((async e=>{if(!e||!m.has(t.files.music[0]))return;const n=await u.match(t.files.music[0]);if(n){const e=await n.arrayBuffer();e.byteLength===t.files.music[1]&&(v=URL.createObjectURL(new Blob([e],{type:"audio/mpeg"})))}})).catch((()=>{})),globalThis.rrPiece=(e,t)=>{d[e]=t},t){document.addEventListener("DOMContentLoaded",(()=>{try{!function(){if(!u||!navigator.serviceWorker)return;const e=document.getElementById("offline"),n=e.querySelector("small"),a=!0===navigator.standalone||matchMedia("(display-mode: standalone)").matches,r=navigator.serviceWorker,o=Object.entries(t.files),s=t.entry[0],c="index.html?rr="+t.build,l=o.reduce(((e,[,[,t]])=>e+t),0);let d=a&&!navigator.connection?.saveData;const f=()=>r.controller?.scriptURL===u.url("sw.js");let g,w=!1,b=!1,v="",S=0,x=!1;const E=()=>o.filter((([,e])=>!m.has(e[0]))),M=()=>{const a=E().reduce(((e,[,[,t]])=>e+t),0),r=!a&&w&&!x,o=x?"新版已就绪 · 下次启动生效":r?"已就绪 · "+t.routes.length+" 条赛道":v||(w?b||d?"正在保存 "+Math.floor(100*(1-a/l))+"%":"保存全部 · "+Math.ceil(a/1e6)+" MB":"正在检查…");o!==n.textContent&&(n.textContent=o),e.disabled=x||r||!v&&(!w||b||d),e.classList.toggle("saved",r)};async function T(){const e=await u.list();m.clear();for(const t of e)m.add(t);if(w=e.has(c)&&e.has(s)&&f(),e.has("__versions__")&&f()){const n=await((await u.match("__versions__"))?.json());x=!!n?.build&&n.build!==t.build&&e.has(c)}M()}async function P(){if(w&&!b&&d&&!document.hidden&&!x){b=!0,v="",M();try{const e=E().sort(((e,t)=>e[1][1]-t[1][1]));for(const[t,[n]]of e){if(document.hidden||x)break;if(i.has(t)&&await i.get(t),h.has(t)&&await h.get(t),!m.has(n)&&(await k(t,"low"),await h.get(t),!m.has(n)))throw Error("Storage full")}await T()}catch(e){v="Storage full"===e.message?"存储空间不足 · 重试":"保存中断 · 重试"}finally{b=!1,M()}}}function L(e){clearTimeout(g),g=setTimeout(P,e)}async function I(){if(!document.hidden)try{if(!(await y))return;e.hidden=!1,v="",p=M,M();const t=Date.now();if(f())t-S>18e5&&navigator.onLine&&r.getRegistration("./").then((e=>e?.update())).catch((()=>{}));else{const e=(await r.register("./sw.js",{scope:"./",updateViaCache:"none"})).installing;e&&await new Promise(((t,n)=>{function a(){["activated","redundant"].includes(e.state)&&(e.removeEventListener("statechange",a),"redundant"===e.state?n(Error("Installation failed")):t())}e.addEventListener("statechange",a),a()}))}S=t,await T(),w?L(1200):f()&&(v="离线资源待更新 · 重试"),M()}catch{v="离线资源不可用 · 重试",M()}}e.onclick=()=>{d=!0,v="",M(),w?L(0):I()},a&&navigator.storage?.persist&&navigator.storage.persisted&&navigator.storage.persisted().then((e=>e||navigator.storage.persist())).catch((()=>{})),r.addEventListener("controllerchange",(()=>{T().then((()=>L(1200))).catch((()=>{}))})),window.addEventListener("online",I),document.addEventListener("visibilitychange",I),I()}()}catch{}}),{once:!0});const e=new URLSearchParams(location.search),n=makeRallyCareer(t.routes.map(((e,n)=>({slug:e,id:t.stageIds[n]}))),t.cars.map((([,e,t])=>({id:e,code:t}))),(e=>{try{return localStorage.getItem("rrr1."+e)}catch{return null}})),{si:a,ci:r}=n.entry(e);globalThis.rallyPanels=[];const o=t.cars[Math.min(t.cars.length-1,Math.max(r,0))][0],s=t.garage[t.regions[a]??1],d=t.files[s][1]+t.files[o][1];let f=-100;const w=()=>{if(!g.has(s)&&!g.has(o))return;const e=(c.get(s)||0)+(c.get(o)||0),t=performance.now();if(t-f<75&&e<d)return;f=t;const n=e/d;n<1?x("正在下载资源 · 赛段与赛车 "+Math.floor(100*n)+"%",n):x("正在加载游戏程序…")};l.add(w),Promise.all([P(s),P(o)]).finally((()=>l.delete(w))).then((()=>P("grid"))).catch((()=>{}))}globalThis.rallyStream={status:x,fail:function(e){a.hidden=!1,x(n?"游戏文件不完整。请解压全部文件再打开。":"资源下载中断，请检查网络后重新加载。"),document.getElementById("reload").hidden=!1,console.warn("Resource unavailable",e?.message)},grid:async function(){if(!t)return;const[e]=await L(["grid"],"起跑口令",!0);globalThis.rallyVoice=e},voice:function(){return t?S??=P("voice","high").then((e=>{Object.assign(globalThis.rallyVoice.clips,e),globalThis.rallyAudio?.loadNotes()})).catch((e=>{throw S=null,e})):Promise.resolve()},posters:async function(){t&&!globalThis.stagePosters&&(globalThis.stagePosters=await P("posters","low"))},detailed:I,surfaces:async function(e,n=!1,a=!0){if(!t)return globalThis.RallyArt;const r=n||I(e),o=r?t.hd[e]:[t.garage[e]],s=await L(o,r?"赛道材质":"赛段与车库",a);return Object.assign({},...s)},car:async function(e,n=!0){if(!t||globalThis.rallyPanels[e])return;const[a]=await L([t.cars[e][0]],"赛车",n);globalThis.rallyPanels[e]=a},detailProgress:function(e){const n=t.hd[e];let a=0,r=0;for(const o of n)a+=t.files[o][1],r+=c.get(o)||0;return n.some((e=>g.has(e)))?Math.min(1,r/a):1},onDisk:function(e){return!!u&&t.hd[e].every((e=>m.has(t.files[e][0])))},music:b,get musicSource(){return v||b},packed:!!t}})()})();</script>
+<script src="./rally.25037fa9d756.js"></script>
 </body>
 </html>
