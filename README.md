@@ -1,6 +1,6 @@
 # Ridge Rush Rally · 山脊拉力赛
 
-**v0.10.1**　[打开游戏](index.html)　·　[车内对比](index.html?compare=1&mode=single&stage=canyon)　·　[进入拉力课堂](index.html?school=1&mode=single&view=cockpit)　·　[双手起跑](index.html?mode=dual&stage=canyon)
+**v0.10.2**　[打开游戏](index.html)　·　[车内对比](index.html?compare=1&mode=single&stage=canyon)　·　[进入拉力课堂](index.html?school=1&mode=single&view=cockpit)　·　[双手起跑](index.html?mode=dual&stage=canyon)
 
 将整个项目或网页包解压，在桌面浏览器打开同目录的 `index.html`。手机适合竖屏，第一次玩可以先选「林道驾校」。左右大箭头切换相邻赛段，点「选赛段」查看全部路线、奖励和纪录。换图时会保留当前画面，准备好后一起切换。
 
